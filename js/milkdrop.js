@@ -70,16 +70,28 @@ async function initializeMilkDrop() {
         masterGain.gain.value = 0.0001;
         masterGain.connect(audioContext.destination);
 
-        visualizer = butterchurn.createVisualizer(
-            audioContext,
-            canvas,
-            {
-                width: 1000,
-                height: 500,
-                pixelRatio: 1,
-                textureRatio: 1
-            }
-        );
+       const frame = canvas.parentElement;
+const rect = frame.getBoundingClientRect();
+
+const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+const renderWidth = Math.max(1, Math.round(rect.width * dpr));
+const renderHeight = Math.max(1, Math.round(rect.height * dpr));
+
+// 同步 Canvas 實際繪圖緩衝區
+canvas.width = renderWidth;
+canvas.height = renderHeight;
+
+visualizer = butterchurn.createVisualizer(
+    audioContext,
+    canvas,
+    {
+        width: renderWidth,
+        height: renderHeight,
+        pixelRatio: 1,
+        textureRatio: 1
+    }
+);
 
         visualizer.connectAudio(masterGain);
 
@@ -310,12 +322,29 @@ function resizeVisualizer() {
 
     if (!frame) return;
 
-    const width = Math.floor(frame.clientWidth);
-    const height = Math.floor(frame.clientHeight);
+    const rect = frame.getBoundingClientRect();
 
-    if (width <= 0 || height <= 0) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
+    const width = Math.max(1, Math.round(rect.width * dpr));
+    const height = Math.max(1, Math.round(rect.height * dpr));
+
+    if (width <= 1 || height <= 1) return;
+
+    // 重要：更新 Canvas 真正的繪圖尺寸
+    if (
+        canvas.width !== width ||
+        canvas.height !== height
+    ) {
+        canvas.width = width;
+        canvas.height = height;
+    }
+
+    // 同步 Butterchurn WebGL Renderer
     visualizer.setRendererSize(width, height);
+
+    // 重新繪製
+    visualizer.render();
 }
 
 // 視窗尺寸改變時重新調整
