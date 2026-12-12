@@ -176,7 +176,7 @@ $(document).ready(function () {
 
                         $(this)
                             .off("error")
-                            .attr("src", "images/logo.png");
+                            .attr("src", "images/LOGO.png");
 
                     });
 
