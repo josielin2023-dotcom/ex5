@@ -1,6 +1,7 @@
 
 <!doctype html>
 <html lang="zh-Hant">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,191 +11,338 @@
 
     <title>MY PIXEL WINAMP PLAYLIST</title>
 
-    <!-- CSS -->
+    <!-- =================================
+         CSS
+    ================================== -->
     <link href="css/ex5.css" rel="stylesheet" type="text/css">
 
+    <!-- Website Icon -->
     <link rel="icon" type="image/png" href="images/LOGO.png">
 
-    <!-- jQuery：修正原本錯誤的引用網址 -->
+    <!-- =================================
+         jQuery
+    ================================== -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
-    <!-- 主要 JavaScript -->
+    <!-- =================================
+         Main JavaScript
+    ================================== -->
     <script src="js/ex5.js" defer></script>
+
 </head>
+
 
 <body id="gototop">
 
-    <!-- =========================
-         HEADER
-    ========================== -->
-    <header>
-        <!-- Logo -->
-        <div class="logo">
-            <a href="#gototop" aria-label="回到首頁">
-                <img
-                    src="images/LOGO.png"
-                    class="pixel-img"
-                    alt="MY PIXEL WINAMP"
-                >
-            </a>
-        </div>
 
-        <!-- Menu -->
-        <button
-            type="button"
-            class="menu"
-            aria-label="開啟選單"
-            aria-expanded="false"
-        >
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 -960 960 960"
-                aria-hidden="true"
-            >
-                <path
-                    d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
-                    fill="currentColor"
-                />
-            </svg>
-        </button>
-    </header>
+    <!-- =================================
+         01. STICKY HEADER
+         Logo + Hamburger + Navigation
+    ================================== -->
 
+    <div class="site-sticky-header">
 
-    <!-- =========================
-         NAVIGATION
-    ========================== -->
-    <nav id="mainNav" aria-label="主要導覽"></nav>
+        <!-- HEADER -->
+        <header>
 
+            <!-- Logo -->
+            <div class="logo">
+                <a href="#gototop" aria-label="回到首頁">
 
-    <!-- =========================
-         WINAMP PLAYER
-    ========================== -->
-    <main>
+                    <img
+                        src="images/LOGO.png"
+                        class="pixel-img"
+                        alt="MY PIXEL WINAMP"
+                    >
 
-        <div class="winamp-container" id="winampPlayer">
-
-            <!-- Title Bar -->
-            <div class="winamp-titlebar">
-                <span>WINAMP 2.95 - PIXEL MUSIC STATION</span>
-
-                <div class="winamp-window-controls" aria-hidden="true">
-                    <span>[ _ ]</span>
-                    <span>[ □ ]</span>
-                    <span>[ X ]</span>
-                </div>
+                </a>
             </div>
 
 
-           <!-- Player Body -->
-<div class="winamp-body">
+            <!-- Mobile Hamburger Menu -->
+            <button
+                type="button"
+                class="menu"
+                aria-label="開啟選單"
+                aria-expanded="false"
+                aria-controls="mainNav"
+            >
 
-    <!-- 左側：MilkDrop 視覺化與控制區 -->
-    <div class="winamp-screen-box">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960"
+                    aria-hidden="true"
+                >
 
-        <div class="milkdrop-visualizer-frame">
-    <canvas
-        id="milkdropCanvas"
-        width="1000"
-        height="500"
-        aria-label="MilkDrop 音樂視覺化畫面"
-    ></canvas>
-</div>
+                    <path
+                        d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+                        fill="currentColor"
+                    />
 
-        <div id="milkdropStatus" class="milkdrop-status">
-            MILKDROP LOADING...
-        </div>
+                </svg>
 
-        <div class="milkdrop-controls">
-            <button type="button" id="milkdropPlay">
-                ▶ PLAY DEMO SOUND
             </button>
 
-            <button type="button" id="milkdropStop">
-                ■ STOP
-            </button>
+        </header>
 
-            <button type="button" id="milkdropNext">
-                ↻ NEXT VISUAL
-            </button>
-        </div>
 
-        
+        <!-- NAVIGATION -->
+        <!-- 由 ex5.js 載入 nav.html -->
+
+        <nav
+            id="mainNav"
+            aria-label="主要導覽"
+        ></nav>
 
     </div>
 
-    <!-- 右側：YouTube Player + NOW PLAYING -->
-<div class="winamp-right-box">
-
-    <!-- YouTube 影片 -->
-    <div class="winamp-yt-box">
-        <iframe
-            id="ytPlayer"
-            src="about:blank"
-            title="YouTube 音樂播放器"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-        ></iframe>
-    </div>
-
-  <!-- NOW PLAYING -->
-<div
-    id="winamp-marquee"
-    class="winamp-marquee"
-    aria-live="polite"
->
-    <span>▶ READY TO PLAY - 點擊下方歌曲開始播放音樂...</span>
-</div>
-
-</div>
 
 
-<!-- =========================
-     ABOUT SECTION
-========================== -->
-<section class="about-section" id="about">
-    <h2>ABOUT THIS PROJECT</h2>
-    <p>
-        MY PIXEL WINAMP PLAYLIST
-    </p>
-    <p>
-        Music is more than just sound. It is a collection of memories, emotions, and moments that stay with us through time.
+    <!-- =================================
+         02. MAIN CONTENT
+    ================================== -->
 
-Inspired by the classic Winamp player, this project brings together the nostalgic aesthetics of Windows 98, pixel art, and the digital music culture of the 1990s and early 2000s. It reimagines the experience of listening to music through a retro-inspired online music archive.
+    <main>
 
-From 90s alternative rock to the pop classics of the early 2000s, every song represents a different era and carries its own story. Album artwork and music are transformed into pixel-inspired visuals, allowing familiar melodies to be rediscovered through a new visual experience.
 
-With the classic Winamp-inspired interface and MilkDrop music visualization, sound becomes a moving landscape of colors, patterns, and rhythm. Explore playlists across different decades, revisit old favorites, and discover something new along the way.
+        <!-- =================================
+             WINAMP PLAYER
+        ================================== -->
 
-More than just a playlist, this is a journey through the memories of the digital age.
+        <section
+            class="winamp-container"
+            id="winampPlayer"
+            aria-label="Winamp 音樂播放器"
+        >
 
-EVERY SONG HAS A STORY. EVERY PIXEL HAS A MEMORY.
-    </p>
-</section>
+
+            <!-- WINAMP TITLE BAR -->
+
+            <div class="winamp-titlebar">
+
+                <span>
+                    WINAMP 2.95 - PIXEL MUSIC STATION
+                </span>
+
+                <div
+                    class="winamp-window-controls"
+                    aria-hidden="true"
+                >
+
+                    <span>[ _ ]</span>
+                    <span>[ □ ]</span>
+                    <span>[ X ]</span>
+
+                </div>
+
+            </div>
 
 
 
+            <!-- =================================
+                 PLAYER BODY
+            ================================== -->
+
+            <div class="winamp-body">
 
 
-        <!-- =========================
-             PLAYLIST SECTION
-        ========================== -->
+                <!-- =================================
+                     LEFT: MILKDROP VISUALIZER
+                ================================== -->
+
+                <div class="winamp-screen-box">
 
 
-        <section class="playlist-section" id="playlistSection">
+                    <!-- MilkDrop Canvas -->
 
-            
+                    <div class="milkdrop-visualizer-frame">
 
-            <h1>PLAYLIST &amp; MEMORIES</h1>
+                        <canvas
+                            id="milkdropCanvas"
+                            width="1000"
+                            height="500"
+                            aria-label="MilkDrop 音樂視覺化畫面"
+                        ></canvas>
 
-            <p class="playlist-subtitle">
-                EVERY SONG HAS A STORY.
-                EVERY PIXEL HAS A MEMORY.
+                    </div>
+
+
+                    <!-- MilkDrop Status -->
+
+                    <div
+                        id="milkdropStatus"
+                        class="milkdrop-status"
+                        role="status"
+                        aria-live="polite"
+                    >
+
+                        MILKDROP LOADING...
+
+                    </div>
+
+
+                    <!-- MilkDrop Controls -->
+
+                    <div class="milkdrop-controls">
+
+
+                        <button
+                            type="button"
+                            id="milkdropPlay"
+                        >
+
+                            ▶ PLAY DEMO SOUND
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="milkdropStop"
+                        >
+
+                            ■ STOP
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="milkdropNext"
+                        >
+
+                            ↻ NEXT VISUAL
+
+                        </button>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================
+                     RIGHT: YOUTUBE PLAYER
+                ================================== -->
+
+                <div class="winamp-right-box">
+
+
+                    <!-- YouTube Video -->
+
+                    <div class="winamp-yt-box">
+
+                        <iframe
+                            id="ytPlayer"
+                            src="about:blank"
+                            title="YouTube 音樂播放器"
+                            allow="autoplay; encrypted-media; picture-in-picture"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen
+                        ></iframe>
+
+                    </div>
+
+
+                    <!-- NOW PLAYING MARQUEE -->
+
+                    <div
+                        id="winamp-marquee"
+                        class="winamp-marquee"
+                        aria-live="polite"
+                    >
+
+                        <span>
+                            ▶ READY TO PLAY - 點擊下方歌曲開始播放音樂...
+                        </span>
+
+                    </div>
+
+
+                </div>
+                <!-- END RIGHT PLAYER -->
+
+
+            </div>
+            <!-- END WINAMP BODY -->
+
+
+        </section>
+        <!-- END WINAMP PLAYER -->
+
+
+
+        <!-- =================================
+             03. ABOUT SECTION
+        ================================== -->
+
+        <section
+            class="about-section"
+            id="about"
+        >
+
+            <h2>ABOUT THIS PROJECT</h2>
+
+
+            <p>
+                MY PIXEL WINAMP PLAYLIST
             </p>
 
 
-            <!-- Category Navigation -->
+            <p>
+                Music is more than just sound. It is a collection of memories, emotions, and moments that stay with us through time.
+
+                Inspired by the classic Winamp player, this project brings together the nostalgic aesthetics of Windows 98, pixel art, and the digital music culture of the 1990s and early 2000s. It reimagines the experience of listening to music through a retro-inspired online music archive.
+
+                From 90s alternative rock to the pop classics of the early 2000s, every song represents a different era and carries its own story. Album artwork and music are transformed into pixel-inspired visuals, allowing familiar melodies to be rediscovered through a new visual experience.
+
+                With the classic Winamp-inspired interface and MilkDrop music visualization, sound becomes a moving landscape of colors, patterns, and rhythm. Explore playlists across different decades, revisit old favorites, and discover something new along the way.
+
+                More than just a playlist, this is a journey through the memories of the digital age.
+
+                EVERY SONG HAS A STORY. EVERY PIXEL HAS A MEMORY.
+            </p>
+
+        </section>
+        <!-- END ABOUT SECTION -->
+
+
+
+        <!-- =================================
+             04. PLAYLIST SECTION
+        ================================== -->
+
+        <section
+            class="playlist-section"
+            id="playlistSection"
+        >
+
+
+            <!-- Playlist Heading -->
+
+            <h1>
+                PLAYLIST &amp; MEMORIES
+            </h1>
+
+
+            <!-- Playlist Subtitle -->
+
+            <p class="playlist-subtitle">
+
+                EVERY SONG HAS A STORY.
+                EVERY PIXEL HAS A MEMORY.
+
+            </p>
+
+
+
+            <!-- =================================
+                 CATEGORY NAVIGATION
+            ================================== -->
+
             <aside aria-label="歌曲分類">
+
 
                 <button
                     type="button"
@@ -202,8 +350,11 @@ EVERY SONG HAS A STORY. EVERY PIXEL HAS A MEMORY.
                     data-file="all"
                     aria-pressed="true"
                 >
+
                     全部神曲
+
                 </button>
+
 
                 <button
                     type="button"
@@ -211,8 +362,11 @@ EVERY SONG HAS A STORY. EVERY PIXEL HAS A MEMORY.
                     data-file="90s"
                     aria-pressed="false"
                 >
+
                     90s 搖滾
+
                 </button>
+
 
                 <button
                     type="button"
@@ -220,47 +374,95 @@ EVERY SONG HAS A STORY. EVERY PIXEL HAS A MEMORY.
                     data-file="7080s"
                     aria-pressed="false"
                 >
+
                     經典傳奇
+
                 </button>
+
 
             </aside>
 
 
-            <!-- Song Cards：由 JavaScript 動態生成 -->
+
+            <!-- =================================
+                 SONG PLAYLIST GRID
+                 Cards generated by JavaScript
+            ================================== -->
+
             <article
                 id="playlistGrid"
                 class="playlist-grid"
                 aria-label="歌曲清單"
                 aria-live="polite"
             >
+
                 <div class="content">
-                    <p>▶ LOADING PLAYLIST...</p>
+
+                    <p>
+                        ▶ LOADING PLAYLIST...
+                    </p>
+
                 </div>
+
             </article>
 
+
         </section>
+        <!-- END PLAYLIST SECTION -->
+
 
     </main>
+    <!-- END MAIN CONTENT -->
 
 
-    <!-- =========================
-         BACK TO TOP
-    ========================== -->
+
+    <!-- =================================
+         05. BACK TO TOP
+    ================================== -->
+
     <div class="totopbt">
-        <a href="#gototop" aria-label="回到頁面頂端">
+
+        <a
+            href="#gototop"
+            aria-label="回到頁面頂端"
+        >
+
             TOP ↑
+
         </a>
+
     </div>
 
 
-    <!-- =========================
-         FOOTER
-    ========================== -->
+
+    <!-- =================================
+         06. FOOTER
+    ================================== -->
+
     <footer>
-        <p>MY PIXEL WINAMP PLAYLIST</p>
-        <p>MADE WITH PIXELS &amp; MEMORIES.</p>
+
+        <p>
+            MY PIXEL WINAMP PLAYLIST
+        </p>
+
+        <p>
+            MADE WITH PIXELS &amp; MEMORIES.
+        </p>
+
     </footer>
 
-    <script type="module" src="js/milkdrop.js"></script>
+
+
+    <!-- =================================
+         07. MILKDROP MODULE
+    ================================== -->
+
+    <script
+        type="module"
+        src="js/milkdrop.js"
+    ></script>
+
+
 </body>
+
 </html>

@@ -4,6 +4,7 @@
    Windows 98 × Winamp 2.95 × MS Paint
 ========================================= */
 
+
 /* =========================================
    01. GOOGLE FONTS
 ========================================= */
@@ -54,6 +55,11 @@
     --font-main: "Montserrat", "Noto Sans TC", sans-serif;
     --font-pixel: "DotGothic16", monospace;
     --font-mono: "DotGothic16", monospace;
+
+    /* Header */
+    --header-height: 100px;
+    --nav-height: 42px;
+    --sticky-header-height: 142px;
 }
 
 
@@ -67,7 +73,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: calc(var(--sticky-header-height) + 15px);
 }
 
 body {
@@ -118,22 +124,39 @@ img {
 
 
 /* =========================================
-   04. HEADER
+   04. STICKY HEADER
+   Logo + Hamburger + Navigation
 ========================================= */
 
-header {
-    position: relative;
+.site-sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
 
     width: 100%;
-    min-height: 100px;
+
+    background: var(--silver);
+}
+
+/* Header */
+
+.site-sticky-header header {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    min-height: var(--header-height);
 
     display: flex;
     align-items: center;
     justify-content: center;
 
     background: var(--silver);
+
     border-bottom: 3px solid var(--silver-dark);
 }
+
+/* Logo */
 
 .logo {
     text-align: center;
@@ -150,6 +173,8 @@ header {
     image-rendering: pixelated;
 }
 
+/* Hamburger Menu */
+
 .menu {
     display: none;
 
@@ -159,6 +184,7 @@ header {
     padding: 7px;
 
     background: var(--silver);
+
     border: 2px outset var(--silver-light);
 
     cursor: pointer;
@@ -166,8 +192,13 @@ header {
 
 .menu svg {
     display: block;
+
     width: 100%;
     height: 100%;
+}
+
+.menu:active {
+    border-style: inset;
 }
 
 
@@ -176,27 +207,30 @@ header {
 ========================================= */
 
 #mainNav {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+    position: relative;
+    top: auto;
+    z-index: 1;
 
     width: 100%;
-    min-height: 42px;
+    min-height: var(--nav-height);
 
     display: flex;
     justify-content: center;
     align-items: center;
 
     background: var(--blue);
+
     border-top: 2px solid #5c9de0;
     border-bottom: 3px solid var(--blue-dark);
 }
 
 #mainNav a {
     flex: 0 0 auto;
+
     padding: 10px 25px;
 
     color: var(--white);
+
     font-family: var(--font-pixel);
     font-size: 13px;
     font-weight: bold;
@@ -204,32 +238,6 @@ header {
 
 #mainNav a:hover {
     color: var(--yellow);
-}
-
-/* 手機版導覽列 */
-@media only screen and (max-width: 768px) {
-
-    #mainNav {
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: flex-start;
-
-        position: fixed;
-        top: 0;
-        z-index: 1000;
-
-        width: 100%;
-    }
-
-    #mainNav a {
-        display: block;
-        width: 100%;
-        padding: 13px;
-
-        text-align: center;
-        border-bottom: 1px solid #555555;
-    }
 }
 
 
@@ -271,6 +279,7 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 10px;
 
     background: linear-gradient(
@@ -291,6 +300,7 @@ header {
 
 .winamp-window-controls {
     display: flex;
+
     gap: 3px;
 
     white-space: nowrap;
@@ -312,6 +322,7 @@ header {
     align-items: start;
 
     gap: 12px;
+
     padding: 14px;
 }
 
@@ -319,8 +330,6 @@ header {
 /* =========================================
    09. MILKDROP VISUALIZER
 ========================================= */
-
-/* 左側視覺化區 */
 
 .winamp-screen-box {
     width: 100%;
@@ -333,8 +342,7 @@ header {
     gap: 9px;
 }
 
-
-/* MilkDrop 外框 */
+/* MilkDrop Frame */
 
 .milkdrop-visualizer-frame {
     position: relative;
@@ -345,9 +353,9 @@ header {
     overflow: hidden;
 
     background: #000000;
+
     border: 4px inset #777777;
 }
-
 
 /* MilkDrop Canvas */
 
@@ -368,8 +376,7 @@ header {
     background: #000000;
 }
 
-
-/* 隱藏不使用的舊視覺化 Canvas */
+/* Hidden Old Visualizer */
 
 #winampCanvas[hidden],
 #milkdropCanvas[hidden],
@@ -394,6 +401,7 @@ header {
     margin: 0;
 
     background: #080808;
+
     border: 2px inset #777777;
 
     color: var(--screen-green);
@@ -402,6 +410,7 @@ header {
     font-size: 11px;
 
     text-align: center;
+
     overflow-wrap: anywhere;
 }
 
@@ -414,6 +423,7 @@ header {
     width: 100%;
 
     display: grid;
+
     grid-template-columns: repeat(3, minmax(0, 1fr));
 
     gap: 6px;
@@ -422,6 +432,7 @@ header {
     margin: 0;
 
     background: #111111;
+
     border: 3px inset #777777;
 }
 
@@ -455,18 +466,62 @@ header {
 
 
 /* =========================================
-   12. LED MARQUEE
+   12. RIGHT PLAYER BOX
+========================================= */
+
+.winamp-right-box {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+
+/* =========================================
+   13. YOUTUBE PLAYER
+========================================= */
+
+.winamp-yt-box {
+    width: 100%;
+    min-width: 0;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    background: var(--black);
+
+    border: 4px inset #777777;
+}
+
+.winamp-yt-box iframe {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    border: 0;
+}
+
+
+/* =========================================
+   14. LED MARQUEE
 ========================================= */
 
 .winamp-marquee {
     width: 100%;
     min-width: 0;
-    min-height: 42px;
+    min-height: 48px;
 
     display: flex;
     align-items: center;
 
-    padding: 0 10px;
+    padding: 10px 14px;
     margin: 0;
 
     overflow: hidden;
@@ -484,7 +539,8 @@ header {
     text-shadow: 0 0 5px var(--screen-green);
 }
 
-/* 跑馬燈文字 */
+/* Marquee Text */
+
 .winamp-marquee span {
     display: inline-block;
     flex-shrink: 0;
@@ -496,7 +552,8 @@ header {
     animation: winamp-marquee-scroll 15s linear infinite;
 }
 
-/* 文字持續向左移動 */
+/* Scrolling Animation */
+
 @keyframes winamp-marquee-scroll {
     0% {
         transform: translateX(0);
@@ -507,59 +564,15 @@ header {
     }
 }
 
-/* 滑鼠移上去時暫停 */
+/* Pause on Hover */
+
 .winamp-marquee:hover span {
     animation-play-state: paused;
 }
 
-/* 手機版 */
-@media (max-width: 768px) {
-    .winamp-marquee {
-        min-height: 38px;
-        font-size: 10px;
-    }
-}
-
-/* 尊重使用者減少動態效果的設定 */
-@media (prefers-reduced-motion: reduce) {
-    .winamp-marquee span {
-        animation: none;
-        padding-left: 0;
-        min-width: 0;
-    }
-}
-
 
 /* =========================================
-   13. YOUTUBE PLAYER
-========================================= */
-
-.winamp-yt-box {
-    width: 100%;
-    min-width: 0;
-
-    aspect-ratio: 16 / 9;
-
-    overflow: hidden;
-
-    background: var(--black);
-    border: 4px inset #777777;
-}
-
-.winamp-yt-box iframe {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    min-height: 0;
-
-    border: 0;
-}
-
-
-/* =========================================
-   14. ABOUT SECTION
+   15. ABOUT SECTION
 ========================================= */
 
 .about-section {
@@ -575,7 +588,7 @@ header {
 .about-section h2 {
     margin: 0 0 20px;
 
-    color: #000080;
+    color: var(--blue);
 
     font-family: var(--font-pixel);
     font-size: clamp(22px, 3vw, 32px);
@@ -585,14 +598,16 @@ header {
 
 .about-section p {
     margin: 10px 0;
-    color: #000080;
+
+    color: var(--blue);
+
     font-size: 14px;
     line-height: 1.8;
 }
 
 
 /* =========================================
-   15. PLAYLIST SECTION
+   16. PLAYLIST SECTION
 ========================================= */
 
 .playlist-section {
@@ -602,8 +617,7 @@ header {
     margin: 50px auto;
 }
 
-
-/* Playlist Heading */
+/* Heading */
 
 .playlist-section h1 {
     margin: 0 0 10px;
@@ -620,8 +634,7 @@ header {
     text-shadow: 2px 2px 0 var(--white);
 }
 
-
-/* Playlist Subtitle */
+/* Subtitle */
 
 .playlist-subtitle {
     margin: 0 0 30px;
@@ -638,7 +651,7 @@ header {
 
 
 /* =========================================
-   16. CATEGORY TABS
+   17. CATEGORY TABS
 ========================================= */
 
 .playlist-section aside {
@@ -694,7 +707,7 @@ header {
 
 
 /* =========================================
-   17. PLAYLIST GRID
+   18. PLAYLIST GRID
 ========================================= */
 
 .playlist-grid {
@@ -711,8 +724,7 @@ header {
     align-items: start;
 }
 
-
-/* 支援原本 JS 產生的 content 容器 */
+/* JS Content Container */
 
 .playlist-grid > .content {
     display: contents;
@@ -733,7 +745,7 @@ header {
 
 
 /* =========================================
-   18. SONG CARDS
+   19. SONG CARDS
 ========================================= */
 
 .card {
@@ -759,7 +771,6 @@ header {
         background 0.2s ease;
 }
 
-
 /* Hover */
 
 .card:hover {
@@ -770,8 +781,7 @@ header {
     box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.2);
 }
 
-
-/* Currently Playing */
+/* Playing */
 
 .card.playing {
     background: #dcecff;
@@ -783,8 +793,7 @@ header {
         4px 4px 0 rgba(0, 0, 0, 0.2);
 }
 
-
-/* Card Image */
+/* Image Box */
 
 .card .imgbox {
     width: 100%;
@@ -809,8 +818,7 @@ header {
     image-rendering: pixelated;
 }
 
-
-/* Card Title */
+/* Title */
 
 .card h3 {
     margin: 12px 0 5px;
@@ -823,7 +831,6 @@ header {
     line-height: 1.5;
 }
 
-
 /* Artist and Year */
 
 .card span {
@@ -834,7 +841,6 @@ header {
     font-size: 12px;
     line-height: 1.6;
 }
-
 
 /* Song Story */
 
@@ -853,7 +859,7 @@ header {
 
 
 /* =========================================
-   19. LOADING / EMPTY STATE
+   20. LOADING / EMPTY STATE
 ========================================= */
 
 .playlist-grid .loading,
@@ -869,12 +875,13 @@ header {
     border: 3px inset var(--silver-light);
 
     font-family: var(--font-pixel);
+
     color: var(--blue);
 }
 
 
 /* =========================================
-   20. BACK TO TOP
+   21. BACK TO TOP
 ========================================= */
 
 .totopbt {
@@ -918,7 +925,7 @@ header {
 
 
 /* =========================================
-   21. FOOTER
+   22. FOOTER
 ========================================= */
 
 footer {
@@ -947,7 +954,7 @@ footer p {
 
 
 /* =========================================
-   22. TABLET
+   23. TABLET
 ========================================= */
 
 @media only screen and (max-width: 1024px) {
@@ -975,25 +982,38 @@ footer p {
 
 
 /* =========================================
-   23. MOBILE
+   24. MOBILE
 ========================================= */
 
 @media only screen and (max-width: 768px) {
+
+    :root {
+        --header-height: 80px;
+        --nav-height: 0px;
+        --sticky-header-height: 80px;
+    }
 
     body {
         font-size: 14px;
     }
 
-
     /* Header */
 
-    header {
+    .site-sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 9999;
+    }
+
+    .site-sticky-header header {
         min-height: 80px;
     }
 
     .logo img {
         width: 75px;
     }
+
+    /* Hamburger */
 
     .menu {
         display: block;
@@ -1004,17 +1024,26 @@ footer p {
         top: 18px;
     }
 
-
-    /* Navigation */
+    /* Mobile Navigation */
 
     #mainNav {
         display: none;
 
         flex-direction: column;
         align-items: stretch;
+        justify-content: flex-start;
+
+        width: 100%;
+
+        position: relative;
+        top: auto;
+
+        background: var(--blue);
     }
 
     #mainNav a {
+        display: block;
+
         width: 100%;
 
         padding: 13px;
@@ -1023,7 +1052,6 @@ footer p {
 
         border-bottom: 1px solid #555555;
     }
-
 
     /* Winamp */
 
@@ -1040,6 +1068,7 @@ footer p {
         grid-template-columns: minmax(0, 1fr);
 
         gap: 12px;
+
         padding: 10px;
     }
 
@@ -1061,8 +1090,10 @@ footer p {
         font-size: 10px;
     }
 
-    .winamp-marquee {
-        font-size: 10px;
+    /* Right Player */
+
+    .winamp-right-box {
+        width: 100%;
     }
 
     .winamp-yt-box {
@@ -1070,20 +1101,26 @@ footer p {
         aspect-ratio: 16 / 9;
     }
 
+    .winamp-marquee {
+        min-height: 38px;
+        font-size: 10px;
+    }
 
     /* About */
 
     .about-section {
         width: 94%;
+
         margin: 35px auto;
+
         padding: 25px 15px;
     }
-
 
     /* Playlist */
 
     .playlist-section {
         width: 94%;
+
         margin: 35px auto;
     }
 
@@ -1096,7 +1133,6 @@ footer p {
         letter-spacing: 1px;
     }
 
-
     /* Category */
 
     .playlist-section aside {
@@ -1105,10 +1141,11 @@ footer p {
 
     .playlist-section aside .list {
         min-height: 42px;
+
         padding: 7px 4px;
+
         font-size: 12px;
     }
-
 
     /* Song Grid */
 
@@ -1127,6 +1164,7 @@ footer p {
 
     .card h3 {
         margin: 8px 0 4px;
+
         font-size: 12px;
     }
 
@@ -1136,10 +1174,10 @@ footer p {
 
     .card .song-story {
         margin-top: 6px;
+
         font-size: 11px;
         line-height: 1.5;
     }
-
 
     /* Back to Top */
 
@@ -1151,13 +1189,14 @@ footer p {
     .totopbt a {
         width: 42px;
         height: 42px;
+
         font-size: 10px;
     }
 }
 
 
 /* =========================================
-   24. SMALL MOBILE
+   25. SMALL MOBILE
 ========================================= */
 
 @media only screen and (max-width: 380px) {
@@ -1190,19 +1229,19 @@ footer p {
 
 
 /* =========================================
-   25. ANCHOR SCROLL
+   26. ANCHOR SCROLL
 ========================================= */
 
 #gototop,
 #about,
 #winampPlayer,
 #playlistSection {
-    scroll-margin-top: 90px;
+    scroll-margin-top: calc(var(--sticky-header-height) + 15px);
 }
 
 
 /* =========================================
-   26. ACCESSIBILITY
+   27. ACCESSIBILITY
 ========================================= */
 
 button:focus-visible,
@@ -1212,47 +1251,28 @@ a:focus-visible,
     outline-offset: 3px;
 }
 
+
+/* =========================================
+   28. REDUCED MOTION
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto !important;
+    }
 
     *,
     *::before,
     *::after {
-        scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
-}
-/* 右側影片與 NOW PLAYING */
-.winamp-right-box {
-    width: 100%;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
 
-/* NOW PLAYING 放在影片下方 */
-.winamp-right-box .winamp-marquee {
-    width: 100%;
-    min-height: 48px;
-    display: flex;
-    align-items: center;
-    padding: 10px 14px;
-    overflow: hidden;
-    box-sizing: border-box;
-}
-
-/* 手機版 */
-@media (max-width: 768px) {
-    .winamp-right-box {
-        width: 100%;
-    }
-}
-
-@media only screen and (max-width: 768px) {
-    #mainNav {
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
+    .winamp-marquee span {
+        animation: none;
+        padding-left: 0;
+        min-width: 0;
     }
 }
