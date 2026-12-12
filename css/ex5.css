@@ -188,18 +188,15 @@ header {
     align-items: center;
 
     background: var(--blue);
-
     border-top: 2px solid #5c9de0;
     border-bottom: 3px solid var(--blue-dark);
 }
 
 #mainNav a {
     flex: 0 0 auto;
-
     padding: 10px 25px;
 
     color: var(--white);
-
     font-family: var(--font-pixel);
     font-size: 13px;
     font-weight: bold;
@@ -207,6 +204,32 @@ header {
 
 #mainNav a:hover {
     color: var(--yellow);
+}
+
+/* 手機版導覽列 */
+@media only screen and (max-width: 768px) {
+
+    #mainNav {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+
+        width: 100%;
+    }
+
+    #mainNav a {
+        display: block;
+        width: 100%;
+        padding: 13px;
+
+        text-align: center;
+        border-bottom: 1px solid #555555;
+    }
 }
 
 
