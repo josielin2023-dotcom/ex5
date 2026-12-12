@@ -1310,3 +1310,43 @@ a:focus-visible {
         font-size: 11px;
     }
 }
+
+/* =========================================
+   MILKDROP - FORCE FULL SIZE
+========================================= */
+
+/* MilkDrop 外框：決定視覺化區域大小 */
+.milkdrop-visualizer-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    min-width: 0;
+    overflow: hidden;
+    background: #000;
+    border: 4px inset #777;
+}
+
+/* Canvas 強制填滿外框 */
+.milkdrop-visualizer-frame #milkdropCanvas {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    background: #000;
+}
+
+/* 手機版比例 */
+@media (max-width: 768px) {
+    .milkdrop-visualizer-frame {
+        aspect-ratio: 16 / 9;
+    }
+}

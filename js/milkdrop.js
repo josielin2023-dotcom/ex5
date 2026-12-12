@@ -306,14 +306,32 @@ function startRendering() {
 function resizeVisualizer() {
     if (!visualizer || !canvas) return;
 
-    const width = Math.max(1, canvas.clientWidth);
-    const height = Math.max(1, canvas.clientHeight);
+    const frame = canvas.parentElement;
+
+    if (!frame) return;
+
+    const width = Math.floor(frame.clientWidth);
+    const height = Math.floor(frame.clientHeight);
+
+    if (width <= 0 || height <= 0) return;
 
     visualizer.setRendererSize(width, height);
 }
 
 // 視窗尺寸改變時重新調整
 window.addEventListener("resize", resizeVisualizer);
+
+const milkdropFrame = document.querySelector(
+    ".milkdrop-visualizer-frame"
+);
+
+if (window.ResizeObserver && milkdropFrame) {
+    const resizeObserver = new ResizeObserver(() => {
+        resizeVisualizer();
+    });
+
+    resizeObserver.observe(milkdropFrame);
+}
 
 // 容器尺寸改變時也重新調整
 if (window.ResizeObserver && canvas) {
