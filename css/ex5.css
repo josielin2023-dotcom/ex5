@@ -1006,3 +1006,69 @@ a:focus-visible {
     }
 
 }
+
+/* =========================================
+   17. MILKDROP VISUALIZER
+========================================= */
+
+#milkdropCanvas {
+    display: block;
+    width: 100%;
+    height: 220px;
+    background: #000;
+    border: 4px inset #777;
+}
+
+#milkdropCanvas[hidden],
+#winampCanvas[hidden],
+#milkdropControls[hidden] {
+    display: none !important;
+}
+
+.milkdrop-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    background: #111;
+    border: 3px inset #777;
+}
+
+#milkdropStatus {
+    width: 100%;
+    color: #00ff00;
+    font-family: monospace;
+    font-size: 12px;
+    text-align: center;
+}
+
+.milkdrop-controls button {
+    padding: 8px 12px;
+    color: #000;
+    background: #c0c0c0;
+    border: 2px outset #eee;
+    font-family: monospace;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.milkdrop-controls button:active {
+    border-style: inset;
+}
+
+.milkdrop-controls button:hover {
+    background: #00ff00;
+}
+
+@media(max-width:768px) {
+    #milkdropCanvas {
+        height: 180px;
+    }
+
+    .milkdrop-controls button {
+        font-size: 11px;
+        padding: 8px;
+    }
+}

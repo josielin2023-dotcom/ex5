@@ -13,13 +13,15 @@
     <!-- CSS -->
     <link href="css/ex5.css" rel="stylesheet" type="text/css">
 
+    <link rel="icon" type="image/png" href="images/LOGO.png">
+
     <!-- jQuery：修正原本錯誤的引用網址 -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <!-- 主要 JavaScript -->
     <script src="js/ex5.js" defer></script>
 </head>
-<link rel="icon" type="image/png" href="images/LOGO.png">
+
 <body id="gototop">
 
     <!-- =========================
@@ -98,6 +100,30 @@
                         您的瀏覽器不支援 Canvas 動畫。
                     </canvas>
 
+                    <canvas
+    id="milkdropCanvas"
+    width="800"
+    height="300"
+    hidden
+    aria-label="MilkDrop 音樂視覺化動畫"
+></canvas>
+
+<div id="milkdropControls" class="milkdrop-controls" hidden>
+    <p id="milkdropStatus">MILKDROP READY</p>
+
+    <button type="button" id="milkdropPlay">
+        ▶ 播放原創示範音
+    </button>
+
+    <button type="button" id="milkdropStop">
+        ■ 停止
+    </button>
+
+    <button type="button" id="milkdropNext">
+        ↻ 更換動畫
+    </button>
+</div>
+
 
                     <!-- Visualizer Controls -->
                     <div class="winamp-vis-btns">
@@ -130,6 +156,15 @@
                         >
                             3. 像素星空
                         </button>
+
+                        <button
+    type="button"
+    class="vis-btn"
+    data-mode="milkdrop"
+    aria-pressed="false"
+>
+    4. MilkDrop
+</button>
 
                     </div>
 
@@ -249,5 +284,6 @@
         <p>MADE WITH PIXELS &amp; MEMORIES.</p>
     </footer>
 
+    <script type="module" src="js/milkdrop.js"></script>
 </body>
 </html>
