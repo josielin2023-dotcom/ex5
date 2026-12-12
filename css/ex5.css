@@ -438,12 +438,12 @@ header {
 .winamp-marquee {
     width: 100%;
     min-width: 0;
-    min-height: 35px;
+    min-height: 42px;
 
     display: flex;
     align-items: center;
 
-    padding: 7px 10px;
+    padding: 0 10px;
     margin: 0;
 
     overflow: hidden;
@@ -457,9 +457,53 @@ header {
     font-size: 12px;
 
     white-space: nowrap;
-    text-overflow: ellipsis;
 
     text-shadow: 0 0 5px var(--screen-green);
+}
+
+/* 跑馬燈文字 */
+.winamp-marquee span {
+    display: inline-block;
+    flex-shrink: 0;
+
+    min-width: 100%;
+
+    padding-left: 100%;
+
+    animation: winamp-marquee-scroll 15s linear infinite;
+}
+
+/* 文字持續向左移動 */
+@keyframes winamp-marquee-scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* 滑鼠移上去時暫停 */
+.winamp-marquee:hover span {
+    animation-play-state: paused;
+}
+
+/* 手機版 */
+@media (max-width: 768px) {
+    .winamp-marquee {
+        min-height: 38px;
+        font-size: 10px;
+    }
+}
+
+/* 尊重使用者減少動態效果的設定 */
+@media (prefers-reduced-motion: reduce) {
+    .winamp-marquee span {
+        animation: none;
+        padding-left: 0;
+        min-width: 0;
+    }
 }
 
 

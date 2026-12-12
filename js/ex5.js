@@ -86,20 +86,31 @@ updateNavigation();
     /* =====================================
        04. YOUTUBE PLAYER
     ===================================== */
+/* =====================================
+   LED MARQUEE UPDATE
+===================================== */
 
+function setMarquee(text) {
+
+    var marquee = $("#winamp-marquee");
+
+    // 建立新的跑馬燈文字
+    var span = $("<span>").text(text);
+
+    // 替換舊文字並重新啟動動畫
+    marquee.empty().append(span);
+
+}
     function playSong(ytId, songTitle, card, autoplay) {
 
         if (!ytId) {
-            $("#winamp-marquee").text(
-                "⚠ 此歌曲尚未設定 YouTube 影片 ID"
-            );
+            
+                setMarquee("⚠ 此歌曲尚未設定 YouTube 影片 ID");
             return;
         }
 
         if (!/^[a-zA-Z0-9_-]{11}$/.test(String(ytId))) {
-            $("#winamp-marquee").text(
-                "⚠ YouTube 影片 ID 格式錯誤"
-            );
+            setMarquee("⚠ YouTube 影片 ID 格式錯誤");
             return;
         }
 
@@ -123,11 +134,11 @@ updateNavigation();
         $("#ytPlayer").attr("src", embedURL);
 
         // 更新 LED 跑馬燈
-        $("#winamp-marquee").text(
-            autoplay
-                ? "♪ AUTOPLAY (MUTED) : " + songTitle + " - 點擊播放器開啟聲音"
-                : "♪ NOW PLAYING : " + songTitle
-        );
+        setMarquee(
+    autoplay
+        ? "♪ AUTOPLAY (MUTED) : " + songTitle + " - 點擊播放器開啟聲音"
+        : "♪ NOW PLAYING : " + songTitle
+);
     }
 
 
