@@ -16,7 +16,7 @@ $(document).ready(function(){
 		if(a_w >= 768) $("nav").show(); else $("nav").hide();
 	});
 
-	// click event (切換歌單分類，頂部音樂不會中斷)
+	// click event
 	$(".list").click(function(){
 		$(this).addClass("ch_bg").siblings().removeClass("ch_bg");
 		getcon('js/list.json', $(this).data("file"));
@@ -35,8 +35,7 @@ $(document).ready(function(){
 					var html = '<!--card-->';
 					html += '<div class="card" data-yt="'+en.youtubeId+'" data-title="'+en.title+' - '+en.artist+'">';
 					html += '<div class="imgbox">';
-					// 若小畫家圖片尚未上傳，自動隱藏破圖圖示並保留復古底色
-					html += '<img src="'+en.image+'" alt="'+en.title+'" onerror="this.style.display=\'none\'">';
+					html += '<img src="'+en.image+'" alt="'+en.title+'">';
 					html += '</div>';
 					html += '<h3>▶ '+en.title+'</h3>';
 					html += '<span>'+en.artist+' ('+en.year+')</span>';
@@ -58,7 +57,6 @@ $(document).ready(function(){
 		$(".card").removeClass("playing");
 		$(this).addClass("playing");
 
-		// 修正後的標準 YouTube 嵌入網址
 		$("#ytPlayer").attr("src", "https://youtube.com" + ytId + "?autoplay=1");
 		$("#winamp-marquee").text("♪ 正在播放：" + songTitle);
 	});
