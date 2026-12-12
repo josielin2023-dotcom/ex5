@@ -1,87 +1,253 @@
-<!doctype html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MY PIXEL WINAMP PLAYLIST</title>
 
-<!--original-->
-<link href="css/ex5.css" rel="stylesheet" type="text/css">
-<script type="text/javascript" src="https://jquery.com"></script>
-<script type="text/javascript" src="js/ex5.js"></script>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#183d80">
+    <meta name="description" content="MY PIXEL WINAMP PLAYLIST - 復古音樂播放器與手繪像素音樂故事">
+
+    <title>MY PIXEL WINAMP PLAYLIST</title>
+
+    <!-- CSS -->
+    <link href="css/ex5.css" rel="stylesheet" type="text/css">
+
+    <!-- jQuery：修正原本錯誤的引用網址 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- 主要 JavaScript -->
+    <script src="js/ex5.js" defer></script>
 </head>
 
 <body id="gototop">
 
-<header>
-    <!--logo-->
-    <div class="logo">
-        <a href="#">
-            <img src="images/logo.png" class="pixel-img" alt="LOGO">
+    <!-- =========================
+         HEADER
+    ========================== -->
+    <header>
+        <!-- Logo -->
+        <div class="logo">
+            <a href="#gototop" aria-label="回到首頁">
+                <img
+                    src="images/logo.png"
+                    class="pixel-img"
+                    alt="MY PIXEL WINAMP"
+                >
+            </a>
+        </div>
+
+        <!-- Menu -->
+        <button
+            type="button"
+            class="menu"
+            aria-label="開啟選單"
+            aria-expanded="false"
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 -960 960 960"
+                aria-hidden="true"
+            >
+                <path
+                    d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+                    fill="currentColor"
+                />
+            </svg>
+        </button>
+    </header>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+    <nav id="mainNav" aria-label="主要導覽"></nav>
+
+
+    <!-- =========================
+         WINAMP PLAYER
+    ========================== -->
+    <main>
+
+        <div class="winamp-container" id="winampPlayer">
+
+            <!-- Title Bar -->
+            <div class="winamp-titlebar">
+                <span>WINAMP 2.95 - PIXEL MUSIC STATION</span>
+
+                <div class="winamp-window-controls" aria-hidden="true">
+                    <span>[ _ ]</span>
+                    <span>[ □ ]</span>
+                    <span>[ X ]</span>
+                </div>
+            </div>
+
+
+            <!-- Player Body -->
+            <div class="winamp-body">
+
+                <!-- 左側：視覺動畫 -->
+                <div class="winamp-screen-box">
+
+                    <canvas
+                        id="winampCanvas"
+                        width="400"
+                        height="120"
+                        aria-label="音樂視覺動畫"
+                    >
+                        您的瀏覽器不支援 Canvas 動畫。
+                    </canvas>
+
+
+                    <!-- Visualizer Controls -->
+                    <div class="winamp-vis-btns">
+
+                        <span>VISUALIZER：</span>
+
+                        <button
+                            type="button"
+                            class="vis-btn active"
+                            data-mode="bars"
+                            aria-pressed="true"
+                        >
+                            1. 跳動音頻
+                        </button>
+
+                        <button
+                            type="button"
+                            class="vis-btn"
+                            data-mode="wave"
+                            aria-pressed="false"
+                        >
+                            2. 復古波形
+                        </button>
+
+                        <button
+                            type="button"
+                            class="vis-btn"
+                            data-mode="stars"
+                            aria-pressed="false"
+                        >
+                            3. 像素星空
+                        </button>
+
+                    </div>
+
+
+                    <!-- LED Marquee -->
+                    <div
+                        id="winamp-marquee"
+                        class="winamp-marquee"
+                        aria-live="polite"
+                    >
+                        ▶ READY TO PLAY - 點擊下方歌曲開始播放音樂...
+                    </div>
+
+                </div>
+
+
+                <!-- 右側：YouTube Player -->
+                <div class="winamp-yt-box">
+
+                    <iframe
+                        id="ytPlayer"
+                        width="100%"
+                        height="200"
+                        src="about:blank"
+                        title="YouTube 音樂播放器"
+                        frameborder="0"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen
+                    ></iframe>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             PLAYLIST SECTION
+        ========================== -->
+        <section class="playlist-section" id="playlistSection">
+
+            <h1>PLAYLIST &amp; MEMORIES</h1>
+
+            <p class="playlist-subtitle">
+                EVERY SONG HAS A STORY.
+                EVERY PIXEL HAS A MEMORY.
+            </p>
+
+
+            <!-- Category Navigation -->
+            <aside aria-label="歌曲分類">
+
+                <button
+                    type="button"
+                    class="list active"
+                    data-file="all"
+                    aria-pressed="true"
+                >
+                    全部神曲
+                </button>
+
+                <button
+                    type="button"
+                    class="list"
+                    data-file="90s"
+                    aria-pressed="false"
+                >
+                    90s 搖滾
+                </button>
+
+                <button
+                    type="button"
+                    class="list"
+                    data-file="7080s"
+                    aria-pressed="false"
+                >
+                    經典傳奇
+                </button>
+
+            </aside>
+
+
+            <!-- Song Cards：由 JavaScript 動態生成 -->
+            <article
+                id="playlistGrid"
+                class="playlist-grid"
+                aria-label="歌曲清單"
+                aria-live="polite"
+            >
+                <div class="content">
+                    <p>▶ LOADING PLAYLIST...</p>
+                </div>
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         BACK TO TOP
+    ========================== -->
+    <div class="totopbt">
+        <a href="#gototop" aria-label="回到頁面頂端">
+            TOP ↑
         </a>
     </div>
-    <!--menu-->
-    <div class="menu">
-        <svg xmlns="http://w3.org" viewBox="0 -960 960 960"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" stroke="currentColor"/></svg>
-    </div>
-</header>   
 
-<!--nav-->
-<nav></nav>
 
-<!-- Winamp 播放器主機 -->
-<div class="winamp-container">
-    <div class="winamp-titlebar">
-        <span>WINAMP 2.95 - PIXEL MUSIC STATION</span>
-        <span>[ _ ][ □ ][ X ]</span>
-    </div>
-    
-    <div class="winamp-body">
-        <!-- 左側：可切換視覺動畫的螢幕 -->
-        <div class="winamp-screen-box">
-            <canvas id="winampCanvas" width="400" height="120"></canvas>
-            <div class="winamp-vis-btns">
-                <span>視覺動畫：</span>
-                <button type="button" class="vis-btn active" data-mode="bars">1. 跳動音頻</button>
-                <button type="button" class="vis-btn" data-mode="wave">2. 復古波形</button>
-                <button type="button" class="vis-btn" data-mode="stars">3. 像素星空</button>
-            </div>
-            <div id="winamp-marquee" class="winamp-marquee">▶ 點擊下方歌單卡片開始播放音樂...</div>
-        </div>
-
-        <!-- 右側：外部嵌入 YouTube 播放器 -->
-        <div class="winamp-yt-box">
-            <iframe id="ytPlayer" width="100%" height="200" src="https://youtube.com" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-        </div>
-    </div>
-</div>
-
-<!--menu-->
-<section>
-    <h1>playlist & memories</h1>
-    
-    <!--aside-->
-    <aside>
-        <div class="list" data-file="all">全部神曲</div>
-        <div class="list" data-file="90s">90s 搖滾</div>
-        <div class="list" data-file="7080s">經典傳奇</div>
-    </aside>
-
-    <!--article-->
-    <article>
-        <div class="content"></div>
-        <div class="content"></div>
-        <div class="content"></div>
-    </article>
-</section>
-
-<!--totop-->
-<div class="totopbt">
-    <a href="#gototop">top</a>                        
-</div>
-
-<!--footer-->
-<footer></footer> 
+    <!-- =========================
+         FOOTER
+    ========================== -->
+    <footer>
+        <p>MY PIXEL WINAMP PLAYLIST</p>
+        <p>MADE WITH PIXELS &amp; MEMORIES.</p>
+    </footer>
 
 </body>
 </html>

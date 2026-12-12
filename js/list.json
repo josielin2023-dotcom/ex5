@@ -1,47 +1,48 @@
+
 [
-	{
-		"image": "images/oasis_event.png",
-		"title": "Champagne Supernova",
-		"artist": "Oasis",
-		"youtubeId": "tI-5uv4wryI",
-		"story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
-		"year": "1995",
-		"type": "classic"
-	},
-	{
-		"image": "images/nirvana_event.png",
-		"title": "Come As You Are",
-		"artist": "Nirvana",
-		"youtubeId": "vabnZ9-ex7o",
-		"story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
-		"year": "1991",
-		"type": "classic"
-	},
-	{
-		"image": "images/mj_event.png",
-		"title": "Smooth Criminal",
-		"artist": "Michael Jackson",
-		"youtubeId": "h_D3VFfhvs4",
-		"story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
-		"year": "1987",
-		"type": "classic"
-	},
-	{
-		"image": "images/queen_event.png",
-		"title": "Bohemian Rhapsody",
-		"artist": "Queen",
-		"youtubeId": "fJ9rUzIMcZQ",
-		"story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
-		"year": "1975",
-		"type": "classic"
-	},
-	{
-		"image": "images/beatles_event.png",
-		"title": "Yellow Submarine",
-		"artist": "The Beatles",
-		"youtubeId": "m2uTFF_3MaA",
-		"story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
-		"year": "1966",
-		"type": "classic"
-	}
+    {
+        "image": "images/oasis_event.png",
+        "title": "Champagne Supernova",
+        "artist": "Oasis",
+        "youtubeId": "tI-5uv4wryI",
+        "story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
+        "year": "1995",
+        "type": "90s"
+    },
+    {
+        "image": "images/nirvana_event.png",
+        "title": "Come As You Are",
+        "artist": "Nirvana",
+        "youtubeId": "vabnZ9-ex7o",
+        "story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
+        "year": "1991",
+        "type": "90s"
+    },
+    {
+        "image": "images/mj_event.png",
+        "title": "Smooth Criminal",
+        "artist": "Michael Jackson",
+        "youtubeId": "h_D3VFfhvs4",
+        "story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
+        "year": "1987",
+        "type": "7080s"
+    },
+    {
+        "image": "images/queen_event.png",
+        "title": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "youtubeId": "fJ9rUzIMcZQ",
+        "story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
+        "year": "1975",
+        "type": "7080s"
+    },
+    {
+        "image": "images/beatles_event.png",
+        "title": "Yellow Submarine",
+        "artist": "The Beatles",
+        "youtubeId": "m2uTFF_3MaA",
+        "story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
+        "year": "1966",
+        "type": "7080s"
+    }
 ]
