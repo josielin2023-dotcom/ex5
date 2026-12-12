@@ -3,91 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>AJAX</title>
-
-
-
-
-<!--swiper-->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
-<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+<title>MY PIXEL WINAMP PLAYLIST</title>
 
 <!--original-->
 <link href="css/ex5.css" rel="stylesheet" type="text/css">
-<script type="text/javascript" src="https://code.jquery.com/jquery-latest.min.js"></script>
+<script type="text/javascript" src="https://jquery.com"></script>
 <script type="text/javascript" src="js/ex5.js"></script>
 </head>
 
 <body id="gototop">
 
 <header>
-        <!--logo-->
-        <div class="logo">
-            <a href="#">
-            <img src="images/logo.png">
-            </a>
-        </div>
-        <!--menu-->
-        <div class="menu">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" stroke="currentColor"/></svg>
-        </div>
+    <!--logo-->
+    <div class="logo">
+        <a href="#">
+            <img src="images/logo.png" class="pixel-img">
+        </a>
+    </div>
+    <!--menu-->
+    <div class="menu">
+        <svg xmlns="http://w3.org" viewBox="0 -960 960 960"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" stroke="currentColor"/></svg>
+    </div>
 </header>   
+
 <!--nav-->
-<nav>
-   
-</nav>
+<nav></nav>
 
-<!-- swiper -->
-<div class="swiper mySwiper">
-    <div class="swiper-wrapper">
-        <div class="swiper-slide">
-            <video class="slideVideo" autoplay muted loop playsinline preload="metadata">
-                    <source src="images/sea.mp4" type="video/mp4">
-            </video>
-
-            <h1>imagination</h1>
+<!-- 原本的 swiper 區塊，原地改造為 Winamp 播放器主機 -->
+<div class="winamp-container">
+    <div class="winamp-titlebar">
+        <span>WINAMP 2.95 - PIXEL MUSIC STATION</span>
+        <span>[ _ ][ □ ][ X ]</span>
+    </div>
+    
+    <div class="winamp-body">
+        <!-- 左側：可切換視覺動畫的螢幕 -->
+        <div class="winamp-screen-box">
+            <canvas id="winampCanvas" width="400" height="120"></canvas>
+            <div class="winamp-vis-btns">
+                <span>視覺動畫：</span>
+                <button type="button" class="vis-btn active" data-mode="bars">1. 跳動音頻</button>
+                <button type="button" class="vis-btn" data-mode="wave">2. 復古波形</button>
+                <button type="button" class="vis-btn" data-mode="stars">3. 像素星空</button>
+            </div>
+            <div id="winamp-marquee" class="winamp-marquee">▶ 請點擊下方歌單卡片開始播放音樂...</div>
         </div>
 
-         <div class="swiper-slide">
-            <video class="slideVideo" autoplay muted loop playsinline preload="metadata">
-                    <source src="images/flower.mp4" type="video/mp4">
-            </video>
-
-            <h1>dream</h1>
+        <!-- 右側：外部嵌入 YouTube 播放器 -->
+        <div class="winamp-yt-box">
+            <iframe id="ytPlayer" width="100%" height="200" src="https://youtube.com" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
         </div>
     </div>
-    <div class="swiper-button-next"></div>
-    <div class="swiper-button-prev"></div>
-    <div class="swiper-pagination"></div>
 </div>
 
-<!--menu-->
+<!--menu (保留原 section > aside > article 結構)-->
 <section>
-    <h1>more details</h1>
+    <h1>playlist & memories</h1>
     
-    <!--aside-->
+    <!--aside：將 data-file 對應到 list.json 的 type -->
     <aside>
-       <div class="list" data-file="sea">風景</div>
-        <div class="list" data-file="insect">昆蟲</div>
-        <div class="list" data-file="flower">花朵</div>
-
+        <div class="list" data-file="midnight">深夜失眠</div>
+        <div class="list" data-file="sunset">放學夕陽</div>
+        <div class="list" data-file="rainy">雨天通勤</div>
     </aside>
 
     <!--article-->
     <article>
-        
-        <!--content-->
         <div class="content"></div>
-
-        <!--content-->
         <div class="content"></div>
-
-        <!--content-->
         <div class="content"></div>
-           
-
-            
     </article>
 </section>
 
@@ -97,9 +81,7 @@
 </div>
 
 <!--footer-->
-<footer>
-
-</footer> 
+<footer></footer> 
 
 </body>
 </html>

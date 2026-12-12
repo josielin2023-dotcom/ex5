@@ -1,65 +1,47 @@
 [
 	{
-		"image":"images/s1.jpg",
-		"title":"海景",
-		"material":"照片",
-		"size":"20 x 30 cm",
-		"year":"2023",
-		"type":"sea"
+		"image": "images/oasis_event.png",
+		"title": "Champagne Supernova",
+		"artist": "Oasis",
+		"youtubeId": "tI-5uv4wryI",
+		"story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
+		"year": "1995",
+		"type": "classic"
 	},
-
 	{
-		"image":"images/s2.jpg",
-		"title":"海景",
-		"material":"照片",
-		"size":"20 x 30 cm",
-		"year":"2023",
-		"type":"sea"
+		"image": "images/nirvana_event.png",
+		"title": "Come As You Are",
+		"artist": "Nirvana",
+		"youtubeId": "vabnZ9-ex7o",
+		"story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
+		"year": "1991",
+		"type": "classic"
 	},
-
 	{
-		"image":"images/s3.jpg",
-		"title":"海景",
-		"material":"照片",
-		"size":"20 x 30 cm",
-		"year":"2026",
-		"type":"sea"
+		"image": "images/mj_event.png",
+		"title": "Smooth Criminal",
+		"artist": "Michael Jackson",
+		"youtubeId": "h_D3VFfhvs4",
+		"story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
+		"year": "1987",
+		"type": "classic"
 	},
-
-    {
-		"image":"images/b1.jpg",
-		"title":"瓢蟲",
-		"material":"照片",
-		"size":"20 x 30 cm",
-		"year":"2024",
-		"type":"insect"
+	{
+		"image": "images/queen_event.png",
+		"title": "Bohemian Rhapsody",
+		"artist": "Queen",
+		"youtubeId": "fJ9rUzIMcZQ",
+		"story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
+		"year": "1975",
+		"type": "classic"
 	},
-
-    {
-		"image":"images/b2.jpg",
-		"title":"蝸牛",
-		"material":"照片",
-		"size":"20 x 30 cm",
-		"year":"2024",
-		"type":"insect"
-	},
-
-    {
-		"image":"images/f1.jpg",
-		"title":"花朵",
-		"material":"照片",
-		"s":"20 x 30 cm",
-		"year":"2025",
-		"type":"flower"
-	},
-    
-    {
-		"image":"images/f2.jpg",
-		"title":"橡果實",
-		"material":"照片",
-		"size":"20 x 30 cm",
-		"year":"2026",
-		"type":"flower"
+	{
+		"image": "images/beatles_event.png",
+		"title": "Yellow Submarine",
+		"artist": "The Beatles",
+		"youtubeId": "m2uTFF_3MaA",
+		"story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
+		"year": "1966",
+		"type": "classic"
 	}
 ]
-
