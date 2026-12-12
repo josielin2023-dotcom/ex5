@@ -233,7 +233,7 @@ function createOriginalAudio() {
    04. STOP SOUND
 ===================================== */
 
-ffunction stopOriginalAudio() {
+function stopOriginalAudio() {
 
     if (demoTimer !== null) {
         clearInterval(demoTimer);
