@@ -1276,3 +1276,12 @@ a:focus-visible,
         min-width: 0;
     }
 }
+#winampPlayer {
+    scroll-margin-top: 150px;
+}
+
+@media (max-width: 768px) {
+    #winampPlayer {
+        scroll-margin-top: 95px;
+    }
+}

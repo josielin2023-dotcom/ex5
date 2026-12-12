@@ -443,22 +443,29 @@ $(document).ready(function () {
 
 
     /* =====================================
-       08. CLICK SONG CARD
-    ===================================== */
+   08. CLICK SONG CARD
+===================================== */
 
-    $(document).on("click", ".card", function () {
+$(document).on("click", ".card", function () {
 
-        var ytId = $(this).attr("data-yt");
-        var songTitle = $(this).attr("data-title");
+    var ytId = $(this).attr("data-yt");
+    var songTitle = $(this).attr("data-title");
 
-        playSong(
-            ytId,
-            songTitle,
-            $(this),
-            false
-        );
+    // 播放歌曲
+    playSong(
+        ytId,
+        songTitle,
+        $(this),
+        false
+    );
+
+    // 自動平滑回到播放器
+    document.getElementById("winampPlayer").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
     });
 
+});
 
     /* =====================================
        09. KEYBOARD SUPPORT
