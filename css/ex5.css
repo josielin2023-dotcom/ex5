@@ -1,7 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Moirai+One&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital@0;1&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap');
+@import url('https://googleapis.com');
+@import url('https://googleapis.com');
+@import url('https://googleapis.com');
+@import url('https://googleapis.com');
 
 :root{
     --white:rgba(255, 255, 255, 1);
@@ -15,15 +15,13 @@
     --textcolor_d:rgba(60, 42, 28, 1);
     --textcolor_h:rgba(240, 180, 40, 1);
     --textshadow:rgba(60, 42, 28, 0.5);
-
-    --swiper-theme-color:rgba(188, 108, 37, 1);
 }
 
 body{
     padding: 0;
     margin: 0;
     font-size: 1.3rem;
-    color:rgba(188, 108, 37, 1);
+    color: var(--textcolor);
     background: var(--themecolor);
     font-family: "Montserrat", "Noto Sans TC", sans-serif;
 }
@@ -35,7 +33,7 @@ body{
 
 a{
     text-decoration: none;
-    color: rgba(188, 108, 37, 1);
+    color: var(--textcolor);
     display: inline-block;
 }
 
@@ -43,261 +41,79 @@ a:hover{
     color: var(--textcolor_h);
 }
 
-/*header*/
+/* 確保所有小畫家像素圖放大不模糊 */
+.pixel-img, .card img {
+    image-rendering: -moz-crisp-edges;
+    image-rendering: -webkit-crisp-edges;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* header */
 header{
     width: 100%;
     height: auto;
-    display:flex;
+    display: flex;
+    align-items: center;
+    position: relative;
 }
 
-/*logo*/
+/* logo */
 .logo{
-    flex:1;
+    flex: 1;
     text-align: center;
 }
 
 .logo img{
-    width: 8%;
-    padding:10px;
+    width: 80px;
+    height: auto;
+    padding: 10px;
 }
 
-/*nav*/
+.menu{
+    display: none;
+}
+
+/* nav */
 nav{
-    flex:0 0 100%;
+    flex: 0 0 100%;
     text-align: center;
-
     position: sticky;
-    top:0;
-    z-index: 1000000;
-
+    top: 0;
+    z-index: 1000;
     background: var(--themecolor_dark);
     display: flex;
-    justify-content:center;
+    justify-content: center;
 }
 
 nav a{
-    flex:0 0 10%;
+    flex: 0 0 12%;
     padding: 15px;
     font-weight: bold;
+    color: var(--themecolor);
 }
 
-
-
-/*section*/
-section{
-    display:flex;
-    flex-direction: column;
-
-    width: 80%;
-    margin: auto;
-    margin-top: 30px;
+nav a:hover{
+    color: var(--textcolor_h);
 }
 
-section h1{
-    flex:1;
-    text-align: center;
-    font-family: "Moirai One", system-ui;
-}
-
-/*aside*/
-aside{
-    flex:1;
-    display:flex;
-    line-height: 3em;
-}
-
-aside .list{
-    flex:1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-top: solid 5px var(--themecolor);
-}
-
-.list:hover{
-    border-top: solid 5px rgba(188, 108, 37, 1);
-	cursor:pointer;
-}
-
-aside .ch_bg{
-	border-top: solid 5px rgba(188, 108, 37, 1);
-}
-
-/*article*/
-article{
-	flex:1;
-    height: auto;
-    overflow: hidden;
-}
-
-/*content*/
-.content{
-    width:100%;
-    height:auto;
-    padding: 20px;
-    box-sizing: border-box;
-
-    display:flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-/*card*/
-.card{
-	flex: 0 0 calc((100% - 10px *2)/3);
-	cursor:pointer;
-    overflow: hidden;
-    padding: 10px;
-    box-sizing: border-box;
-    transition: transform .4s ease, box-shadow .4s ease;
-}
-
-.card .imgbox{
-	width:100%;
-    aspect-ratio: 3/2;
-	overflow:hidden;
-}
-
-.card img{ 
-    display: block;
-	width:100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.card:hover{
-    transform: translateY(-10px);
-    box-shadow: 2px 2px 20px var(--textshadow);
-}
-
-.card h3{
-    line-height: 1em;
-}
-
-.card span{
-    font-size: clamp(0.5rem, 1rem, 2rem); 
-    line-height: 1em;
-}
-
-.totopbt{
-    position:fixed;
-    right:20px;
-    bottom: 20px;
-    z-index: 1000000;
-}
-
-.totopbt a{
-    display:block;
-	width:50px;
-	height:50px;
-    border-radius: 50%;
-    text-align: center;
-    line-height:50px;
-    background:rgba(188, 108, 37, 1);
-    color:var(--white);
-}
-
-.totopbt a:hover{
-    background:var(--themecolor_dark);
-    color:var(--white);
-}
-
-/*footer*/
-footer{
-    clear: both;
-    width: 100%;
-    padding: 50px 0px;
-    text-align: center;
-}
-
-/*for tablets*/
-@media only screen and (max-width: 1200px) {
-}
-
-/*for mobile*/
-@media only screen and (max-width: 768px) {
-
-body{
-    font-size: 1.3rem;
-}
-
-/*logo*/
-.logo img{
-    width: 30%;
-}
-
-/*menu*/
-.menu{
-	position:absolute;
-	right:20px;
-	top:20px;
-	width:12%;
-	display:block;
-}
-
-.menu:hover{
-	cursor:pointer;
-}
-
-/*nav*/
-nav{
-    flex-direction: column;
-}
-
-nav a{
-    border-top:solid 1px var(--themecolor);
-}
-
-/*swiper*/
-.swiper{
-    height: 60vh;
-}
-
-.swiper-slide h1{
-    top:30%;
-    font-size: 80px;
-}
-
-/*article*/
-article{
-    height: auto;
-    flex: none;
-    overflow: hidden;
-}
-
-.content{
-    height: auto;
-    display: flex;
-    flex-direction: column;
-}
-
-/*card*/
-.card{
-	flex: 0 0 calc((100% - 10px *1)/2);
-}
-
-}
-
-/* ===== Winamp 播放器與像素圖專屬樣式 ===== */
-.pixel-img, .card img {
-    image-rendering: pixelated; /* 確保小畫家 PNG 放大不模糊 */
-}
-
+/* ===== Winamp 播放器主機 ===== */
 .winamp-container {
     width: 80%;
     max-width: 1000px;
-    margin: 20px auto;
+    margin: 25px auto;
     background: #232323;
     border: 4px outset #8c8c8c;
     box-shadow: 4px 4px 15px var(--textshadow);
     color: #00ff00;
     font-family: "Montserrat", "Noto Sans TC", monospace;
+    box-sizing: border-box;
 }
 
 .winamp-titlebar {
     background: linear-gradient(90deg, #000080, #1084d0);
     color: #ffffff;
-    padding: 5px 12px;
+    padding: 6px 12px;
     font-size: 0.95rem;
     font-weight: bold;
     display: flex;
@@ -323,6 +139,7 @@ article{
     background: #000000;
     border: 3px inset #555555;
     box-sizing: border-box;
+    display: block;
 }
 
 .winamp-vis-btns {
@@ -361,28 +178,223 @@ article{
 .winamp-yt-box {
     flex: 1;
     border: 3px inset #555555;
-    background: #000;
+    background: #000000;
+    min-height: 200px;
 }
 
-/* 歌曲卡片內的故事文字微調 */
-.card .song-story {
+.winamp-yt-box iframe {
     display: block;
-    margin-top: 6px;
-    font-size: 0.95rem;
-    line-height: 1.4em;
-    color: var(--textcolor_d);
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+}
+
+/* section */
+section{
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+section h1{
+    flex: 1;
+    text-align: center;
+    font-family: "Moirai One", system-ui;
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+/* aside */
+aside{
+    flex: 1;
+    display: flex;
+    line-height: 3em;
+}
+
+aside .list{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: solid 5px var(--themecolor);
+    font-weight: bold;
+}
+
+.list:hover{
+    border-top: solid 5px var(--textcolor);
+    cursor: pointer;
+}
+
+aside .ch_bg{
+    border-top: solid 5px var(--textcolor);
+}
+
+/* article */
+article{
+    flex: 1;
+    height: auto;
+    overflow: hidden;
+}
+
+/* content */
+.content{
+    width: 100%;
+    height: auto;
+    padding: 20px 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* card */
+.card{
+    flex: 0 0 calc((100% - 30px) / 3);
+    cursor: pointer;
+    overflow: hidden;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 2px solid transparent;
+    background: rgba(255, 255, 255, 0.35);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.card .imgbox{
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: #232323;
+    border: 2px inset #8c8c8c;
+    box-sizing: border-box;
+}
+
+.card img{ 
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card:hover{
+    transform: translateY(-6px);
+    box-shadow: 2px 4px 15px var(--textshadow);
 }
 
 .card.playing {
-    outline: 3px solid var(--textcolor);
-    background: rgba(255, 255, 255, 0.5);
+    border: 2px solid var(--textcolor);
+    background: rgba(255, 255, 255, 0.8);
 }
 
+.card h3{
+    line-height: 1.2em;
+    margin: 12px 0 6px 0;
+    font-size: 1.25rem;
+}
+
+.card span{
+    font-size: 0.95rem; 
+    line-height: 1.3em;
+}
+
+.card .song-story {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.95rem;
+    line-height: 1.5em;
+    color: var(--textcolor_d);
+}
+
+/* totop */
+.totopbt{
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+}
+
+.totopbt a{
+    display: block;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 50px;
+    background: var(--textcolor);
+    color: var(--white);
+    font-size: 1rem;
+}
+
+.totopbt a:hover{
+    background: var(--themecolor_dark);
+    color: var(--white);
+}
+
+/* footer */
+footer{
+    clear: both;
+    width: 100%;
+    padding: 50px 0px;
+    text-align: center;
+    font-size: 1rem;
+}
+
+/* for tablets */
+@media only screen and (max-width: 1024px) {
+    .card{
+        flex: 0 0 calc((100% - 15px) / 2);
+    }
+}
+
+/* for mobile */
 @media only screen and (max-width: 768px) {
+    body{
+        font-size: 1.1rem;
+    }
+
+    .logo img{
+        width: 70px;
+    }
+
+    .menu{
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        width: 36px;
+        display: block;
+    }
+
+    .menu:hover{
+        cursor: pointer;
+    }
+
+    nav{
+        flex-direction: column;
+    }
+
+    nav a{
+        flex: auto;
+        border-top: solid 1px var(--themecolor);
+    }
+
     .winamp-container {
         width: 92%;
     }
+
     .winamp-body {
         flex-direction: column;
+    }
+
+    section{
+        width: 92%;
+    }
+
+    .content{
+        flex-direction: column;
+    }
+
+    .card{
+        flex: 1 1 100%;
     }
 }
