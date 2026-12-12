@@ -5,7 +5,7 @@
         "title": "Champagne Supernova",
         "artist": "Oasis",
         "youtubeId": "HBO0WlNbbHg",
-        "story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
+        "story": "夏日傍晚，和朋友坐在海邊看著夕陽慢慢沉下。微風吹過，大家聊著未來，也享受著這段不必急著長大的時光。",
         "year": "1995",
         "type": "90s"
     },
@@ -14,7 +14,7 @@
         "title": "Come As You Are",
         "artist": "Nirvana",
         "youtubeId": "vabnZ9-ex7o",
-        "story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
+        "story": "深夜獨自走在空蕩的街道，城市逐漸安靜，只剩耳機裡的旋律陪伴。此刻不需要迎合任何人，只想做最真實的自己。",
         "year": "1991",
         "type": "90s"
     },
@@ -23,7 +23,7 @@
         "title": "Smooth Criminal",
         "artist": "Michael Jackson",
         "youtubeId": "h_D3VFfhvs4",
-        "story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
+        "story": "霓虹燈閃爍的城市夜晚，一場神祕的追逐正在展開。皮鞋踏著急促節拍，彷彿走進一部充滿懸疑與舞蹈的電影。",
         "year": "1987",
         "type": "7080s"
     },
@@ -32,7 +32,7 @@
         "title": "Bohemian Rhapsody",
         "artist": "Queen",
         "youtubeId": "fJ9rUzIMcZQ",
-        "story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
+        "story": "一個人坐在深夜的房間裡，思緒從平靜逐漸變得混亂。情緒像一場華麗的舞台劇，不斷轉換場景，最後隨著音樂徹底爆發。",
         "year": "1975",
         "type": "7080s"
     },
@@ -41,18 +41,17 @@
         "title": "Yellow Submarine",
         "artist": "The Beatles",
         "youtubeId": "m2uTFF_3MaA",
-        "story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
+        "story": "搭乘黃色潛水艇，潛入充滿奇幻生物的海底世界。五彩斑斕的魚群從窗外游過，大家一起唱歌，像回到無憂無慮的童年。",
         "year": "1966",
         "type": "7080s"
     },
-
     {
-  "image": "images/skidrow_event.png",
-  "title": "In A Darkened Room",
-  "artist": "Skid Row",
-  "youtubeId": "UG8YURv36ew",
-  "story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
-  "year": "1991",
-  "type": "90s"
-}
+        "image": "images/skidrow_event.png",
+        "title": "In A Darkened Room",
+        "artist": "Skid Row",
+        "youtubeId": "UG8YURv36ew",
+        "story": "深夜的房間沒有開燈，窗外下著雨，回憶卻一幕幕浮現。那些說不出口的遺憾與傷痛，在吉他的旋律中慢慢被釋放。",
+        "year": "1991",
+        "type": "90s"
+    }
 ]
