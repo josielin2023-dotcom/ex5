@@ -312,7 +312,17 @@ function resizeVisualizer() {
     visualizer.setRendererSize(width, height);
 }
 
+// 視窗尺寸改變時重新調整
 window.addEventListener("resize", resizeVisualizer);
+
+// 容器尺寸改變時也重新調整
+if (window.ResizeObserver && canvas) {
+    const milkdropResizeObserver = new ResizeObserver(() => {
+        resizeVisualizer();
+    });
+
+    milkdropResizeObserver.observe(canvas);
+}
 
 /* =====================================
    10. AUTO START VISUALIZER

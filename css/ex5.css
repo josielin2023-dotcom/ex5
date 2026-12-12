@@ -1142,3 +1142,171 @@ a:focus-visible {
         padding: 7px 8px;
     }
 }
+
+
+/* =========================================
+   18. WINAMP PLAYER LAYOUT FIX
+========================================= */
+
+/* 播放器左右兩欄 */
+.winamp-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 14px;
+}
+
+/* 左側視覺化區 */
+.winamp-screen-box {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 9px;
+}
+
+/* MilkDrop 畫面 */
+#milkdropCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    background: #000;
+    border: 4px inset #777;
+}
+
+/* 狀態列 */
+.milkdrop-status {
+    width: 100%;
+    min-height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 8px;
+    margin: 0;
+    background: #080808;
+    border: 2px inset #777;
+    color: #00ff00;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* 三個控制按鈕 */
+.milkdrop-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px;
+    margin: 0;
+    background: #111;
+    border: 3px inset #777;
+}
+
+.milkdrop-controls button {
+    min-width: 0;
+    min-height: 34px;
+    padding: 5px 3px;
+    color: #000;
+    background: var(--silver);
+    border: 2px outset var(--silver-light);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.milkdrop-controls button:hover {
+    background: #00ff00;
+}
+
+.milkdrop-controls button:active {
+    border-style: inset;
+}
+
+/* LED 跑馬燈 */
+.winamp-marquee {
+    width: 100%;
+    min-width: 0;
+    min-height: 35px;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* YouTube 區 */
+.winamp-yt-box {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #000;
+    border: 4px inset #777;
+}
+
+.winamp-yt-box iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border: 0;
+}
+
+/* =========================================
+   TABLET / MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .winamp-container {
+        width: 94%;
+        margin: 22px auto;
+    }
+
+    .winamp-body {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        padding: 10px;
+    }
+
+    .winamp-screen-box {
+        width: 100%;
+        gap: 8px;
+    }
+
+    #milkdropCanvas {
+        aspect-ratio: 16 / 9;
+    }
+
+    .winamp-yt-box {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+    }
+
+    .milkdrop-controls {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .milkdrop-controls button {
+        min-height: 38px;
+        font-size: 10px;
+    }
+}
+
+/* 特別窄的手機 */
+@media (max-width: 380px) {
+
+    .milkdrop-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .milkdrop-controls button {
+        width: 100%;
+        font-size: 11px;
+    }
+}

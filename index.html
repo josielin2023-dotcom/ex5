@@ -85,79 +85,61 @@
             </div>
 
 
-            <!-- Player Body -->
-            <div class="winamp-body">
+           <!-- Player Body -->
+<div class="winamp-body">
 
-                <!-- 左側：視覺動畫 -->
-                <div class="winamp-screen-box">
+    <!-- 左側：MilkDrop 視覺化與控制區 -->
+    <div class="winamp-screen-box">
 
-    <!-- MilkDrop 視覺化畫面 -->
-    <canvas
-        id="milkdropCanvas"
-        width="1000"
-        height="500"
-        aria-label="MilkDrop 音樂視覺化畫面"
-    ></canvas>
+        <canvas
+            id="milkdropCanvas"
+            width="1000"
+            height="500"
+            aria-label="MilkDrop 音樂視覺化畫面"
+        ></canvas>
 
-    <!-- 音樂資訊 -->
-    <div id="milkdropStatus" class="milkdrop-status">
-        MILKDROP LOADING...
+        <div id="milkdropStatus" class="milkdrop-status">
+            MILKDROP LOADING...
+        </div>
+
+        <div class="milkdrop-controls">
+            <button type="button" id="milkdropPlay">
+                ▶ PLAY DEMO SOUND
+            </button>
+
+            <button type="button" id="milkdropStop">
+                ■ STOP
+            </button>
+
+            <button type="button" id="milkdropNext">
+                ↻ NEXT VISUAL
+            </button>
+        </div>
+
+        <!-- LED Marquee：放回左側容器內 -->
+        <div
+            id="winamp-marquee"
+            class="winamp-marquee"
+            aria-live="polite"
+        >
+            ▶ READY TO PLAY - 點擊下方歌曲開始播放音樂...
+        </div>
+
     </div>
 
-    <!-- 示範音控制 -->
-    <div class="milkdrop-controls">
-
-        <button type="button" id="milkdropPlay">
-            ▶ PLAY DEMO SOUND
-        </button>
-
-        <button type="button" id="milkdropStop">
-            ■ STOP
-        </button>
-
-        <button type="button" id="milkdropNext">
-            ↻ NEXT VISUAL
-        </button>
-
+    <!-- 右側：YouTube Player -->
+    <div class="winamp-yt-box">
+        <iframe
+            id="ytPlayer"
+            src="about:blank"
+            title="YouTube 音樂播放器"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+        ></iframe>
     </div>
 
 </div>
-
-
-                    <!-- LED Marquee -->
-                    <div
-                        id="winamp-marquee"
-                        class="winamp-marquee"
-                        aria-live="polite"
-                    >
-                        ▶ READY TO PLAY - 點擊下方歌曲開始播放音樂...
-                    </div>
-
-                </div>
-
-
-                <!-- 右側：YouTube Player -->
-                <div class="winamp-yt-box">
-
-                    <iframe
-                        id="ytPlayer"
-                        width="100%"
-                        height="200"
-                        src="about:blank"
-                        title="YouTube 音樂播放器"
-                        frameborder="0"
-                        allow="autoplay; encrypted-media; picture-in-picture"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allowfullscreen
-                    ></iframe>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
         <!-- =========================
              PLAYLIST SECTION
         ========================== -->
