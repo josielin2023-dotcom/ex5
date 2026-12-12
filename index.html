@@ -91,82 +91,37 @@
                 <!-- 左側：視覺動畫 -->
                 <div class="winamp-screen-box">
 
-                    <canvas
-                        id="winampCanvas"
-                        width="400"
-                        height="120"
-                        aria-label="音樂視覺動畫"
-                    >
-                        您的瀏覽器不支援 Canvas 動畫。
-                    </canvas>
+    <!-- MilkDrop 視覺化畫面 -->
+    <canvas
+        id="milkdropCanvas"
+        width="1000"
+        height="500"
+        aria-label="MilkDrop 音樂視覺化畫面"
+    ></canvas>
 
-                    <canvas
-    id="milkdropCanvas"
-    width="800"
-    height="300"
-    hidden
-    aria-label="MilkDrop 音樂視覺化動畫"
-></canvas>
+    <!-- 音樂資訊 -->
+    <div id="milkdropStatus" class="milkdrop-status">
+        MILKDROP LOADING...
+    </div>
 
-<div id="milkdropControls" class="milkdrop-controls" hidden>
-    <p id="milkdropStatus">MILKDROP READY</p>
+    <!-- 示範音控制 -->
+    <div class="milkdrop-controls">
 
-    <button type="button" id="milkdropPlay">
-        ▶ 播放原創示範音
-    </button>
+        <button type="button" id="milkdropPlay">
+            ▶ PLAY DEMO SOUND
+        </button>
 
-    <button type="button" id="milkdropStop">
-        ■ 停止
-    </button>
+        <button type="button" id="milkdropStop">
+            ■ STOP
+        </button>
 
-    <button type="button" id="milkdropNext">
-        ↻ 更換動畫
-    </button>
+        <button type="button" id="milkdropNext">
+            ↻ NEXT VISUAL
+        </button>
+
+    </div>
+
 </div>
-
-
-                    <!-- Visualizer Controls -->
-                    <div class="winamp-vis-btns">
-
-                        <span>VISUALIZER：</span>
-
-                        <button
-                            type="button"
-                            class="vis-btn active"
-                            data-mode="bars"
-                            aria-pressed="true"
-                        >
-                            1. 跳動音頻
-                        </button>
-
-                        <button
-                            type="button"
-                            class="vis-btn"
-                            data-mode="wave"
-                            aria-pressed="false"
-                        >
-                            2. 復古波形
-                        </button>
-
-                        <button
-                            type="button"
-                            class="vis-btn"
-                            data-mode="stars"
-                            aria-pressed="false"
-                        >
-                            3. 像素星空
-                        </button>
-
-                        <button
-    type="button"
-    class="vis-btn"
-    data-mode="milkdrop"
-    aria-pressed="false"
->
-    4. MilkDrop
-</button>
-
-                    </div>
 
 
                     <!-- LED Marquee -->

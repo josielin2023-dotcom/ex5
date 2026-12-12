@@ -1,20 +1,14 @@
 
-const BUTTERCHURN_URL =
-    "https://esm.sh/butterchurn@2.6.7";
-
-const PRESETS_URL =
-    "https://esm.sh/butterchurn-presets@2.4.7";
+const BUTTERCHURN_URL = "https://esm.sh/butterchurn@2.6.7";
+const PRESETS_URL = "https://esm.sh/butterchurn-presets@2.4.7";
 
 const canvas = document.getElementById("milkdropCanvas");
-const originalCanvas = document.getElementById("winampCanvas");
-const controls = document.getElementById("milkdropControls");
 const statusText = document.getElementById("milkdropStatus");
 
 const playButton = document.getElementById("milkdropPlay");
 const stopButton = document.getElementById("milkdropStop");
 const nextButton = document.getElementById("milkdropNext");
 
-let butterchurn = null;
 let visualizer = null;
 let presets = {};
 let presetNames = [];
@@ -27,15 +21,15 @@ let animationFrame = null;
 let isPlaying = false;
 
 function setStatus(message) {
-    statusText.textContent = message;
+    if (statusText) statusText.textContent = message;
 }
 
 /* =====================================
-   1. LOAD BUTTERCHURN
+   01. LOAD MILKDROP
 ===================================== */
 
 async function initializeMilkDrop() {
-    if (visualizer) return;
+    if (visualizer) return true;
 
     setStatus("LOADING MILKDROP...");
 
@@ -46,11 +40,19 @@ async function initializeMilkDrop() {
                 import(PRESETS_URL)
             ]);
 
-        butterchurn =
+        const butterchurn =
             butterchurnModule.default || butterchurnModule;
 
         const presetAPI =
             presetModule.default || presetModule;
+
+        if (typeof butterchurn.createVisualizer !== "function") {
+            throw new Error("Butterchurn API not found");
+        }
+
+        if (typeof presetAPI.getPresets !== "function") {
+            throw new Error("MilkDrop presets not found");
+        }
 
         presets = presetAPI.getPresets();
         presetNames = Object.keys(presets);
@@ -65,17 +67,16 @@ async function initializeMilkDrop() {
         )();
 
         masterGain = audioContext.createGain();
-        masterGain.gain.value = 0.15;
-
+        masterGain.gain.value = 0.0001;
         masterGain.connect(audioContext.destination);
 
         visualizer = butterchurn.createVisualizer(
             audioContext,
             canvas,
             {
-                width: 800,
-                height: 300,
-                pixelRatio: window.devicePixelRatio || 1,
+                width: 1000,
+                height: 500,
+                pixelRatio: 1,
                 textureRatio: 1
             }
         );
@@ -83,19 +84,22 @@ async function initializeMilkDrop() {
         visualizer.connectAudio(masterGain);
 
         changePreset();
-
+        resizeVisualizer();
         startRendering();
 
-        setStatus("MILKDROP READY - PRESS PLAY");
+        setStatus("MILKDROP READY - VISUALIZER PLAYING");
+
+        return true;
 
     } catch (error) {
-        console.error("MilkDrop initialization error:", error);
-        setStatus("ERROR: MILKDROP FAILED TO LOAD");
+        console.error("MilkDrop loading error:", error);
+        setStatus("MILKDROP LOAD ERROR - CHECK INTERNET / WEBGL");
+        return false;
     }
 }
 
 /* =====================================
-   2. CHANGE VISUAL PRESET
+   02. CHANGE VISUAL PRESET
 ===================================== */
 
 function changePreset() {
@@ -112,17 +116,12 @@ function changePreset() {
         2.5
     );
 
-    setStatus("PRESET: " + presetName);
+    setStatus("MILKDROP : " + presetName);
 }
 
-nextButton.addEventListener("click", async () => {
-    await initializeMilkDrop();
-    changePreset();
-});
-
 /* =====================================
-   3. ORIGINAL SYNTHESIZED AUDIO
-   No MP3 files or commercial songs
+   03. ORIGINAL SYNTHESIZED DEMO SOUND
+   No MP3 required
 ===================================== */
 
 function createOriginalAudio() {
@@ -130,56 +129,83 @@ function createOriginalAudio() {
 
     stopOriginalAudio();
 
-    masterGain.gain.setTargetAtTime(
-        0.15,
-        audioContext.currentTime,
-        0.15
+    masterGain.gain.cancelScheduledValues(
+        audioContext.currentTime
     );
 
-    // Original ambient chord tones
-    const frequencies = [
-        110,
-        164.81,
-        220,
-        261.63,
-        329.63
+    masterGain.gain.setTargetAtTime(
+        0.16,
+        audioContext.currentTime,
+        0.2
+    );
+
+    // Original ambient electronic chord
+    const notes = [
+        { frequency: 110.00, volume: 0.035 },
+        { frequency: 164.81, volume: 0.025 },
+        { frequency: 220.00, volume: 0.025 },
+        { frequency: 261.63, volume: 0.020 },
+        { frequency: 329.63, volume: 0.018 },
+        { frequency: 440.00, volume: 0.012 }
     ];
 
-    frequencies.forEach((frequency, index) => {
+    notes.forEach((note, index) => {
         const oscillator = audioContext.createOscillator();
         const gain = audioContext.createGain();
-
-        const lfo = audioContext.createOscillator();
-        const lfoGain = audioContext.createGain();
 
         oscillator.type =
             index % 2 === 0 ? "sine" : "triangle";
 
-        oscillator.frequency.value = frequency;
+        oscillator.frequency.value = note.frequency;
 
-        gain.gain.value = 0.035;
-
-        lfo.frequency.value = 0.08 + index * 0.025;
-        lfoGain.gain.value = 0.015;
-
-        lfo.connect(lfoGain);
-        lfoGain.connect(gain.gain);
+        gain.gain.value = note.volume;
 
         oscillator.connect(gain);
         gain.connect(masterGain);
 
         oscillator.start();
-        lfo.start();
 
-        soundNodes.push(oscillator, lfo, gain, lfoGain);
+        soundNodes.push(oscillator, gain);
     });
 
+    // Slow electronic pulse
+    const pulseOscillator = audioContext.createOscillator();
+    const pulseGain = audioContext.createGain();
+
+    pulseOscillator.type = "sine";
+    pulseOscillator.frequency.value = 1.2;
+
+    pulseGain.gain.value = 0.025;
+
+    pulseOscillator.connect(pulseGain);
+    pulseGain.connect(masterGain.gain);
+
+    pulseOscillator.start();
+
+    soundNodes.push(pulseOscillator, pulseGain);
+
+    // Bass rhythm
+    const bass = audioContext.createOscillator();
+    const bassGain = audioContext.createGain();
+
+    bass.type = "triangle";
+    bass.frequency.value = 55;
+
+    bassGain.gain.value = 0.025;
+
+    bass.connect(bassGain);
+    bassGain.connect(masterGain);
+
+    bass.start();
+
+    soundNodes.push(bass, bassGain);
+
     isPlaying = true;
-    setStatus("PLAYING ORIGINAL SYNTH SOUND");
+    setStatus("PLAYING : ORIGINAL SYNTH DEMO");
 }
 
 /* =====================================
-   4. STOP AUDIO
+   04. STOP SOUND
 ===================================== */
 
 function stopOriginalAudio() {
@@ -188,9 +214,11 @@ function stopOriginalAudio() {
             if (typeof node.stop === "function") {
                 node.stop();
             }
+
             node.disconnect();
+
         } catch (error) {
-            // Already stopped
+            // Node already stopped
         }
     });
 
@@ -199,13 +227,13 @@ function stopOriginalAudio() {
 }
 
 /* =====================================
-   5. PLAY / STOP BUTTONS
+   05. PLAY BUTTON
 ===================================== */
 
 playButton.addEventListener("click", async () => {
-    await initializeMilkDrop();
+    const ready = await initializeMilkDrop();
 
-    if (!audioContext) return;
+    if (!ready || !audioContext) return;
 
     try {
         await audioContext.resume();
@@ -213,16 +241,25 @@ playButton.addEventListener("click", async () => {
         if (!isPlaying) {
             createOriginalAudio();
         }
+
     } catch (error) {
         console.error(error);
         setStatus("AUDIO START FAILED");
     }
 });
 
+/* =====================================
+   06. STOP BUTTON
+===================================== */
+
 stopButton.addEventListener("click", () => {
     stopOriginalAudio();
 
     if (masterGain && audioContext) {
+        masterGain.gain.cancelScheduledValues(
+            audioContext.currentTime
+        );
+
         masterGain.gain.setTargetAtTime(
             0.0001,
             audioContext.currentTime,
@@ -230,11 +267,21 @@ stopButton.addEventListener("click", () => {
         );
     }
 
-    setStatus("AUDIO STOPPED");
+    setStatus("DEMO SOUND STOPPED");
 });
 
 /* =====================================
-   6. MILKDROP RENDER LOOP
+   07. NEXT VISUAL BUTTON
+===================================== */
+
+nextButton.addEventListener("click", async () => {
+    const ready = await initializeMilkDrop();
+
+    if (ready) changePreset();
+});
+
+/* =====================================
+   08. MILKDROP RENDER LOOP
 ===================================== */
 
 function startRendering() {
@@ -253,42 +300,28 @@ function startRendering() {
 }
 
 /* =====================================
-   7. VISUALIZER MODE SWITCH
+   09. RESPONSIVE RESIZE
 ===================================== */
 
-document.querySelectorAll(".vis-btn").forEach(button => {
-    button.addEventListener("click", () => {
-        const isMilkDrop =
-            button.dataset.mode === "milkdrop";
+function resizeVisualizer() {
+    if (!visualizer || !canvas) return;
 
-        canvas.hidden = !isMilkDrop;
-        controls.hidden = !isMilkDrop;
+    const width = Math.max(1, canvas.clientWidth);
+    const height = Math.max(1, canvas.clientHeight);
 
-        originalCanvas.hidden = isMilkDrop;
+    visualizer.setRendererSize(width, height);
+}
 
-        if (isMilkDrop) {
-            setStatus(
-                "MILKDROP READY - PRESS PLAY"
-            );
-        }
-    });
-});
+window.addEventListener("resize", resizeVisualizer);
 
 /* =====================================
-   8. RESPONSIVE RESIZE
+   10. AUTO START VISUALIZER
 ===================================== */
 
-window.addEventListener("resize", () => {
-    if (!visualizer || canvas.hidden) return;
-
-    visualizer.setRendererSize(
-        Math.max(1, canvas.clientWidth),
-        Math.max(1, canvas.clientHeight)
-    );
-});
+initializeMilkDrop();
 
 /* =====================================
-   9. CLEANUP
+   11. CLEANUP
 ===================================== */
 
 window.addEventListener("beforeunload", () => {
