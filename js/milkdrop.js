@@ -20,6 +20,9 @@ let soundNodes = [];
 let animationFrame = null;
 let isPlaying = false;
 
+let demoTimer = null;
+let demoStep = 0;
+
 function setStatus(message) {
     if (statusText) statusText.textContent = message;
 }
@@ -141,69 +144,39 @@ function createOriginalAudio() {
 
     stopOriginalAudio();
 
-    masterGain.gain.cancelScheduledValues(
-        audioContext.currentTime
-    );
+    const now = audioContext.currentTime;
 
-    masterGain.gain.setTargetAtTime(
-        0.16,
-        audioContext.currentTime,
-        0.2
-    );
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setValueAtTime(0.0001, now);
+    masterGain.gain.linearRampToValueAtTime(0.65, now + 0.5);
 
-    // Original ambient electronic chord
-    const notes = [
-        { frequency: 110.00, volume: 0.035 },
-        { frequency: 164.81, volume: 0.025 },
-        { frequency: 220.00, volume: 0.025 },
-        { frequency: 261.63, volume: 0.020 },
-        { frequency: 329.63, volume: 0.018 },
-        { frequency: 440.00, volume: 0.012 }
-    ];
+    // 1. 復古電子和弦
+    const chordNotes = [220, 261.63, 329.63, 392];
 
-    notes.forEach((note, index) => {
-        const oscillator = audioContext.createOscillator();
+    chordNotes.forEach((frequency, index) => {
+        const osc = audioContext.createOscillator();
         const gain = audioContext.createGain();
 
-        oscillator.type =
-            index % 2 === 0 ? "sine" : "triangle";
+        osc.type = index % 2 === 0 ? "sine" : "triangle";
+        osc.frequency.value = frequency;
 
-        oscillator.frequency.value = note.frequency;
+        gain.gain.value = 0.055;
 
-        gain.gain.value = note.volume;
-
-        oscillator.connect(gain);
+        osc.connect(gain);
         gain.connect(masterGain);
 
-        oscillator.start();
+        osc.start();
 
-        soundNodes.push(oscillator, gain);
+        soundNodes.push(osc, gain);
     });
 
-    // Slow electronic pulse
-    const pulseOscillator = audioContext.createOscillator();
-    const pulseGain = audioContext.createGain();
-
-    pulseOscillator.type = "sine";
-    pulseOscillator.frequency.value = 1.2;
-
-    pulseGain.gain.value = 0.025;
-
-    pulseOscillator.connect(pulseGain);
-    pulseGain.connect(masterGain.gain);
-
-    pulseOscillator.start();
-
-    soundNodes.push(pulseOscillator, pulseGain);
-
-    // Bass rhythm
+    // 2. 低音
     const bass = audioContext.createOscillator();
     const bassGain = audioContext.createGain();
 
     bass.type = "triangle";
     bass.frequency.value = 55;
-
-    bassGain.gain.value = 0.025;
+    bassGain.gain.value = 0.18;
 
     bass.connect(bassGain);
     bassGain.connect(masterGain);
@@ -212,15 +185,61 @@ function createOriginalAudio() {
 
     soundNodes.push(bass, bassGain);
 
+    // 3. 旋律琶音
+    const melody = audioContext.createOscillator();
+    const melodyGain = audioContext.createGain();
+
+    melody.type = "triangle";
+    melodyGain.gain.value = 0;
+
+    melody.connect(melodyGain);
+    melodyGain.connect(masterGain);
+
+    melody.start();
+
+    soundNodes.push(melody, melodyGain);
+
+    const notes = [
+        523.25, 659.25, 783.99, 659.25,
+        587.33, 698.46, 880.00, 698.46,
+        523.25, 659.25, 783.99, 1046.50,
+        880.00, 783.99, 659.25, 523.25
+    ];
+
+    demoStep = 0;
+
+    demoTimer = setInterval(() => {
+        if (!audioContext || audioContext.state !== "running") return;
+
+        const time = audioContext.currentTime;
+        const frequency = notes[demoStep % notes.length];
+
+        melody.frequency.setTargetAtTime(frequency, time, 0.015);
+
+        melodyGain.gain.cancelScheduledValues(time);
+        melodyGain.gain.setValueAtTime(0, time);
+        melodyGain.gain.linearRampToValueAtTime(0.14, time + 0.04);
+        melodyGain.gain.exponentialRampToValueAtTime(0.001, time + 0.35);
+
+        demoStep++;
+    }, 400);
+
     isPlaying = true;
-    setStatus("PLAYING : ORIGINAL SYNTH DEMO");
+
+    setStatus("PLAYING : RETRO SYNTH DEMO");
 }
 
 /* =====================================
    04. STOP SOUND
 ===================================== */
 
-function stopOriginalAudio() {
+ffunction stopOriginalAudio() {
+
+    if (demoTimer !== null) {
+        clearInterval(demoTimer);
+        demoTimer = null;
+    }
+
     soundNodes.forEach(node => {
         try {
             if (typeof node.stop === "function") {
@@ -230,7 +249,7 @@ function stopOriginalAudio() {
             node.disconnect();
 
         } catch (error) {
-            // Node already stopped
+            // 已停止的節點不再處理
         }
     });
 
@@ -250,12 +269,17 @@ playButton.addEventListener("click", async () => {
     try {
         await audioContext.resume();
 
+        if (audioContext.state !== "running") {
+            setStatus("BROWSER BLOCKED AUDIO");
+            return;
+        }
+
         if (!isPlaying) {
             createOriginalAudio();
         }
 
     } catch (error) {
-        console.error(error);
+        console.error("Audio error:", error);
         setStatus("AUDIO START FAILED");
     }
 });
