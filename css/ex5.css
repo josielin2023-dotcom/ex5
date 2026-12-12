@@ -1155,3 +1155,29 @@ a:focus-visible,
         animation-duration: 0.01ms !important;
     }
 }
+/* 右側影片與 NOW PLAYING */
+.winamp-right-box {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* NOW PLAYING 放在影片下方 */
+.winamp-right-box .winamp-marquee {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* 手機版 */
+@media (max-width: 768px) {
+    .winamp-right-box {
+        width: 100%;
+    }
+}

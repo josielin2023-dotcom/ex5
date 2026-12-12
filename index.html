@@ -118,18 +118,14 @@
             </button>
         </div>
 
-        <!-- LED Marquee：放回左側容器內 -->
-        <div
-            id="winamp-marquee"
-            class="winamp-marquee"
-            aria-live="polite"
-        >
-            ▶ READY TO PLAY - 點擊下方歌曲開始播放音樂...
-        </div>
+        
 
     </div>
 
-    <!-- 右側：YouTube Player -->
+    <!-- 右側：YouTube Player + NOW PLAYING -->
+<div class="winamp-right-box">
+
+    <!-- YouTube 影片 -->
     <div class="winamp-yt-box">
         <iframe
             id="ytPlayer"
@@ -140,6 +136,17 @@
             allowfullscreen
         ></iframe>
     </div>
+
+    <!-- NOW PLAYING -->
+    <div
+        id="winamp-marquee"
+        class="winamp-marquee"
+        aria-live="polite"
+    >
+        ▶ READY TO PLAY - 點擊下方歌曲開始播放音樂...
+    </div>
+
+</div>
 
 
 <!-- =========================
