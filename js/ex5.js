@@ -31,12 +31,12 @@ $(document).ready(function(){
 			$(".content").empty();
 			
 			$.each(data, function(index, en){
-				if(en.type == type){
+				if(type == "all" || en.type == type){
 					var html = '<!--card-->';
-					// 將 youtubeId 與 title 存在 data 屬性中方便點擊播放
 					html += '<div class="card" data-yt="'+en.youtubeId+'" data-title="'+en.title+' - '+en.artist+'">';
 					html += '<div class="imgbox">';
-					html += '<img src="'+en.image+'" alt="'+en.title+'">';
+					// 若小畫家圖片尚未上傳，自動隱藏破圖圖示並保留復古底色
+					html += '<img src="'+en.image+'" alt="'+en.title+'" onerror="this.style.display=\'none\'">';
 					html += '</div>';
 					html += '<h3>▶ '+en.title+'</h3>';
 					html += '<span>'+en.artist+' ('+en.year+')</span>';
@@ -58,6 +58,7 @@ $(document).ready(function(){
 		$(".card").removeClass("playing");
 		$(this).addClass("playing");
 
+		// 修正後的標準 YouTube 嵌入網址
 		$("#ytPlayer").attr("src", "https://youtube.com" + ytId + "?autoplay=1");
 		$("#winamp-marquee").text("♪ 正在播放：" + songTitle);
 	});
@@ -69,53 +70,52 @@ $(document).ready(function(){
 	// ===== Winamp Canvas 視覺動畫邏輯 =====
 	var currentVisMode = "bars";
 	var canvas = document.getElementById("winampCanvas");
-	var ctx = canvas.getContext("2d");
+	if (canvas) {
+		var ctx = canvas.getContext("2d");
 
-	$(".vis-btn").click(function(){
-		$(".vis-btn").removeClass("active");
-		$(this).addClass("active");
-		currentVisMode = $(this).data("mode");
-	});
+		$(".vis-btn").click(function(){
+			$(".vis-btn").removeClass("active");
+			$(this).addClass("active");
+			currentVisMode = $(this).data("mode");
+		});
 
-	function renderVisualizer() {
-		ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
-		ctx.fillRect(0, 0, canvas.width, canvas.height);
+		function renderVisualizer() {
+			ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+			ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-		if (currentVisMode === "bars") {
-			// 模式 1：Winamp 經典綠黃紅跳動音頻條
-			var barCount = 32;
-			var barWidth = canvas.width / barCount;
-			for (var i = 0; i < barCount; i++) {
-				var h = Math.random() * (canvas.height - 15) + 5;
-				ctx.fillStyle = h > 85 ? "#ff3333" : (h > 55 ? "#ffff00" : "#00ff00");
-				ctx.fillRect(i * barWidth + 2, canvas.height - h, barWidth - 4, h);
+			if (currentVisMode === "bars") {
+				var barCount = 32;
+				var barWidth = canvas.width / barCount;
+				for (var i = 0; i < barCount; i++) {
+					var h = Math.random() * (canvas.height - 15) + 5;
+					ctx.fillStyle = h > 85 ? "#ff3333" : (h > 55 ? "#ffff00" : "#00ff00");
+					ctx.fillRect(i * barWidth + 2, canvas.height - h, barWidth - 4, h);
+				}
+			} else if (currentVisMode === "wave") {
+				ctx.strokeStyle = "#00ffff";
+				ctx.lineWidth = 2;
+				ctx.beginPath();
+				for (var x = 0; x < canvas.width; x += 8) {
+					var y = (canvas.height / 2) + Math.sin(x * 0.04 + Date.now() * 0.01) * (Math.random() * 35);
+					if (x === 0) ctx.moveTo(x, y);
+					else ctx.lineTo(x, y);
+				}
+				ctx.stroke();
+			} else if (currentVisMode === "stars") {
+				ctx.fillStyle = "#ffffff";
+				for (var s = 0; s < 20; s++) {
+					var sx = Math.random() * canvas.width;
+					var sy = Math.random() * canvas.height;
+					var size = Math.random() > 0.7 ? 4 : 2;
+					ctx.fillRect(sx, sy, size, size);
+				}
 			}
-		} else if (currentVisMode === "wave") {
-			// 模式 2：復古示波器波形線
-			ctx.strokeStyle = "#00ffff";
-			ctx.lineWidth = 2;
-			ctx.beginPath();
-			for (var x = 0; x < canvas.width; x += 8) {
-				var y = (canvas.height / 2) + Math.sin(x * 0.04 + Date.now() * 0.01) * (Math.random() * 35);
-				if (x === 0) ctx.moveTo(x, y);
-				else ctx.lineTo(x, y);
-			}
-			ctx.stroke();
-		} else if (currentVisMode === "stars") {
-			// 模式 3：懷舊像素星空閃爍
-			ctx.fillStyle = "#ffffff";
-			for (var s = 0; s < 20; s++) {
-				var sx = Math.random() * canvas.width;
-				var sy = Math.random() * canvas.height;
-				var size = Math.random() > 0.7 ? 4 : 2;
-				ctx.fillRect(sx, sy, size, size);
-			}
+
+			setTimeout(function(){
+				requestAnimationFrame(renderVisualizer);
+			}, 75);
 		}
 
-		setTimeout(function(){
-			requestAnimationFrame(renderVisualizer);
-		}, 75);
+		renderVisualizer();
 	}
-
-	renderVisualizer();
 });

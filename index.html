@@ -29,7 +29,7 @@
 <!--nav-->
 <nav></nav>
 
-<!-- 原本的 swiper 區塊，原地改造為 Winamp 播放器主機 -->
+<!-- Winamp 播放器主機 -->
 <div class="winamp-container">
     <div class="winamp-titlebar">
         <span>WINAMP 2.95 - PIXEL MUSIC STATION</span>
@@ -46,10 +46,10 @@
                 <button type="button" class="vis-btn" data-mode="wave">2. 復古波形</button>
                 <button type="button" class="vis-btn" data-mode="stars">3. 像素星空</button>
             </div>
-            <div id="winamp-marquee" class="winamp-marquee">▶ 請點擊下方歌單卡片開始播放音樂...</div>
+            <div id="winamp-marquee" class="winamp-marquee">▶ 點擊下方歌單卡片開始播放音樂...</div>
         </div>
 
-        <!-- 右側：外部嵌入 YouTube 播放器 -->
+        <!-- 右側：外部嵌入 YouTube 播放器（預設載入第一首 Champagne Supernova） -->
         <div class="winamp-yt-box">
             <iframe id="ytPlayer" width="100%" height="200" src="https://youtube.com" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
         </div>
@@ -60,11 +60,11 @@
 <section>
     <h1>playlist & memories</h1>
     
-    <!--aside：將 data-file 對應到 list.json 的 type -->
+    <!--aside：改為對應 5 首歌的分類 -->
     <aside>
-        <div class="list" data-file="midnight">深夜失眠</div>
-        <div class="list" data-file="sunset">放學夕陽</div>
-        <div class="list" data-file="rainy">雨天通勤</div>
+        <div class="list" data-file="all">全部神曲</div>
+        <div class="list" data-file="90s">90s 搖滾</div>
+        <div class="list" data-file="7080s">經典傳奇</div>
     </aside>
 
     <!--article-->
