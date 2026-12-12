@@ -44,5 +44,15 @@
         "story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
         "year": "1966",
         "type": "7080s"
-    }
+    },
+
+    {
+  "image": "images/skidrow_event.png",
+  "title": "In A Darkened Room",
+  "artist": "Skid Row",
+  "youtubeId": "UG8YURv36ew",
+  "story": "在這裡寫下你聽這首歌時想到的事件或畫面...",
+  "year": "1991",
+  "type": "90s"
+}
 ]

@@ -9,33 +9,66 @@ $(document).ready(function () {
     /* =====================================
        01. LOAD EXTERNAL HTML
     ===================================== */
-
-    $("nav").load("nav.html");
-    $("footer").load("footer.html");
-
-
-    /* =====================================
-       02. MOBILE MENU
-    ===================================== */
-
-    $(".menu").on("click", function () {
-        var isExpanded = $(this).attr("aria-expanded") === "true";
-
-        $(this).attr("aria-expanded", !isExpanded);
-        $("nav").stop(true, true).slideToggle(200);
-    });
-
-    function updateNavigation() {
-        if (window.innerWidth > 768) {
-            $("nav").show();
-        } else {
-            $("nav").hide();
-            $(".menu").attr("aria-expanded", "false");
-        }
-    }
-
-    $(window).on("resize", updateNavigation);
+$("#mainNav").load("nav.html", function () {
     updateNavigation();
+});
+
+$("footer").load("footer.html");
+
+
+  
+/* =====================================
+   02. MOBILE MENU & NAVIGATION
+===================================== */
+
+function updateNavigation() {
+    if (window.innerWidth > 768) {
+        $("#mainNav").show();
+    } else {
+        $("#mainNav").hide();
+        $(".menu").attr("aria-expanded", "false");
+    }
+}
+
+$(".menu").on("click", function () {
+    var isExpanded = $(this).attr("aria-expanded") === "true";
+
+    $(this).attr("aria-expanded", String(!isExpanded));
+    $("#mainNav").stop(true, true).slideToggle(200);
+});
+
+$(window).on("resize", updateNavigation);
+
+// NAV 載入完成後，處理錨點跳轉
+$("#mainNav").load("nav.html", function () {
+
+    updateNavigation();
+
+    $("#mainNav").on("click", 'a[href^="#"]', function (event) {
+
+        var target = $(this).attr("href");
+        var targetElement = $(target);
+
+        if (targetElement.length) {
+            event.preventDefault();
+
+            $("html, body").stop().animate({
+                scrollTop: targetElement.offset().top - 90
+            }, 500);
+
+            // 手機版點擊後自動收合選單
+            if (window.innerWidth <= 768) {
+                $("#mainNav").slideUp(200);
+                $(".menu").attr("aria-expanded", "false");
+            }
+        }
+    });
+});
+
+$("footer").load("footer.html");
+
+updateNavigation();
+
 
 
     /* =====================================
@@ -81,8 +114,9 @@ $(document).ready(function () {
         var embedURL =
             "https://www.youtube-nocookie.com/embed/" +
             encodeURIComponent(ytId) +
-            "?autoplay=" + (autoplay ? "1" : "1") +
+            "?autoplay=1" +
             "&mute=" + (autoplay ? "1" : "0") +
+            
             "&playsinline=1" +
             "&rel=0";
 
@@ -117,7 +151,7 @@ $(document).ready(function () {
                 .text("▶ LOADING PLAYLIST...")
         );
 
-        currentRequest = $.ajax({
+        var request = $.ajax({
             url: filename,
             type: "GET",
             dataType: "json",
@@ -277,9 +311,11 @@ $(document).ready(function () {
             },
 
             complete: function () {
-                currentRequest = null;
-            }
-        });
+    if (currentRequest === request) {
+        currentRequest = null;
+    }
+}
+        });currentRequest = request;
     }
 
 

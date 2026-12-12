@@ -4,12 +4,15 @@
    Windows 98 × Winamp 2.95 × MS Paint
 ========================================= */
 
-/* Google Fonts */
+/* =========================================
+   01. GOOGLE FONTS
+========================================= */
+
 @import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
 
 
 /* =========================================
-   01. COLOR SYSTEM
+   02. COLOR SYSTEM
 ========================================= */
 
 :root {
@@ -44,8 +47,10 @@
     --pink: #ff66cc;
     --red: #ff3333;
 
+    /* Shadow */
     --shadow: rgba(0, 0, 0, 0.25);
 
+    /* Typography */
     --font-main: "Montserrat", "Noto Sans TC", sans-serif;
     --font-pixel: "DotGothic16", monospace;
     --font-mono: "DotGothic16", monospace;
@@ -53,7 +58,7 @@
 
 
 /* =========================================
-   02. GLOBAL
+   03. GLOBAL
 ========================================= */
 
 * {
@@ -62,12 +67,12 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 70px;
+    scroll-padding-top: 90px;
 }
 
 body {
-    padding: 0;
     margin: 0;
+    padding: 0;
 
     font-family: var(--font-main);
     font-size: 16px;
@@ -87,14 +92,9 @@ button {
     color: inherit;
 }
 
-::selection {
-    background: var(--blue);
-    color: var(--white);
-}
-
 a {
-    text-decoration: none;
     color: inherit;
+    text-decoration: none;
 }
 
 a:hover {
@@ -105,6 +105,11 @@ img {
     max-width: 100%;
 }
 
+::selection {
+    background: var(--blue);
+    color: var(--white);
+}
+
 .pixel-img,
 .card img {
     image-rendering: pixelated;
@@ -113,18 +118,18 @@ img {
 
 
 /* =========================================
-   03. HEADER
+   04. HEADER
 ========================================= */
 
 header {
+    position: relative;
+
     width: 100%;
     min-height: 100px;
 
     display: flex;
     align-items: center;
     justify-content: center;
-
-    position: relative;
 
     background: var(--silver);
     border-bottom: 3px solid var(--silver-dark);
@@ -147,7 +152,6 @@ header {
 
 .menu {
     display: none;
-    cursor: pointer;
 
     width: 42px;
     height: 42px;
@@ -156,6 +160,8 @@ header {
 
     background: var(--silver);
     border: 2px outset var(--silver-light);
+
+    cursor: pointer;
 }
 
 .menu svg {
@@ -166,16 +172,16 @@ header {
 
 
 /* =========================================
-   04. NAVIGATION
+   05. NAVIGATION
 ========================================= */
 
-nav {
-    width: 100%;
-    min-height: 42px;
-
+#mainNav {
     position: sticky;
     top: 0;
     z-index: 1000;
+
+    width: 100%;
+    min-height: 42px;
 
     display: flex;
     justify-content: center;
@@ -187,24 +193,25 @@ nav {
     border-bottom: 3px solid var(--blue-dark);
 }
 
-nav a {
+#mainNav a {
     flex: 0 0 auto;
 
     padding: 10px 25px;
 
     color: var(--white);
+
     font-family: var(--font-pixel);
     font-size: 13px;
     font-weight: bold;
 }
 
-nav a:hover {
+#mainNav a:hover {
     color: var(--yellow);
 }
 
 
 /* =========================================
-   05. WINAMP MAIN PLAYER
+   06. WINAMP MAIN PLAYER
 ========================================= */
 
 .winamp-container {
@@ -229,7 +236,9 @@ nav a:hover {
 }
 
 
-/* Title Bar */
+/* =========================================
+   07. WINAMP TITLE BAR
+========================================= */
 
 .winamp-titlebar {
     min-height: 32px;
@@ -266,102 +275,176 @@ nav a:hover {
 }
 
 
-/* Player Body */
+/* =========================================
+   08. WINAMP PLAYER BODY
+========================================= */
 
 .winamp-body {
     display: grid;
 
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    align-items: start;
 
     gap: 12px;
-
     padding: 14px;
 }
 
 
-/* Visualizer Screen */
+/* =========================================
+   09. MILKDROP VISUALIZER
+========================================= */
+
+/* 左側視覺化區 */
 
 .winamp-screen-box {
+    width: 100%;
     min-width: 0;
 
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
+
+    gap: 9px;
 }
 
-#winampCanvas {
-    display: block;
+
+/* MilkDrop 外框 */
+
+.milkdrop-visualizer-frame {
+    position: relative;
 
     width: 100%;
-    height: 150px;
+    aspect-ratio: 2 / 1;
 
-    background: var(--screen);
+    overflow: hidden;
 
+    background: #000000;
     border: 4px inset #777777;
-
-    image-rendering: pixelated;
 }
 
 
-/* Visualizer Buttons */
+/* MilkDrop Canvas */
 
-.winamp-vis-btns {
+#milkdropCanvas {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: none;
+
+    padding: 0;
+    border: 0;
+
+    background: #000000;
+}
+
+
+/* 隱藏不使用的舊視覺化 Canvas */
+
+#winampCanvas[hidden],
+#milkdropCanvas[hidden],
+#milkdropControls[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   10. MILKDROP STATUS
+========================================= */
+
+.milkdrop-status {
+    width: 100%;
+    min-height: 30px;
+
     display: flex;
-    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
 
-    gap: 5px;
+    padding: 6px 8px;
+    margin: 0;
 
-    margin: 10px 0;
+    background: #080808;
+    border: 2px inset #777777;
 
-    color: #dddddd;
-    font-size: 12px;
+    color: var(--screen-green);
+
+    font-family: var(--font-mono);
+    font-size: 11px;
+
+    text-align: center;
+    overflow-wrap: anywhere;
 }
 
-.vis-btn {
-    padding: 5px 8px;
 
-    background: var(--silver);
+/* =========================================
+   11. MILKDROP CONTROLS
+========================================= */
+
+.milkdrop-controls {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 6px;
+
+    padding: 8px;
+    margin: 0;
+
+    background: #111111;
+    border: 3px inset #777777;
+}
+
+.milkdrop-controls button {
+    min-width: 0;
+    min-height: 34px;
+
+    padding: 5px 3px;
 
     color: var(--black);
+    background: var(--silver);
 
     border: 2px outset var(--silver-light);
 
-    font-size: 11px;
+    font-family: var(--font-mono);
+    font-size: 10px;
     font-weight: bold;
 
+    overflow-wrap: anywhere;
+
     cursor: pointer;
-
-    transition: none;
 }
 
-.vis-btn:hover {
-    background: #e5e5e5;
+.milkdrop-controls button:hover {
+    background: var(--screen-green);
 }
 
-.vis-btn:active,
-.vis-btn.active {
+.milkdrop-controls button:active {
     border-style: inset;
-    background: #999999;
-    color: var(--blue-dark);
-}
-
-.vis-btn:focus-visible {
-    outline: 2px dashed var(--yellow);
-    outline-offset: 2px;
 }
 
 
-/* LED Marquee */
+/* =========================================
+   12. LED MARQUEE
+========================================= */
 
 .winamp-marquee {
     width: 100%;
+    min-width: 0;
     min-height: 35px;
 
     display: flex;
     align-items: center;
 
     padding: 7px 10px;
+    margin: 0;
 
     overflow: hidden;
 
@@ -380,17 +463,19 @@ nav a:hover {
 }
 
 
-/* YouTube */
+/* =========================================
+   13. YOUTUBE PLAYER
+========================================= */
 
 .winamp-yt-box {
     width: 100%;
     min-width: 0;
-    min-height: 200px;
+
+    aspect-ratio: 16 / 9;
 
     overflow: hidden;
 
     background: var(--black);
-
     border: 4px inset #777777;
 }
 
@@ -399,18 +484,51 @@ nav a:hover {
 
     width: 100%;
     height: 100%;
-    min-height: 200px;
 
-    border: none;
+    min-height: 0;
+
+    border: 0;
 }
 
 
 /* =========================================
-   06. PLAYLIST SECTION
+   14. ABOUT SECTION
 ========================================= */
 
-.playlist-section,
-section {
+.about-section {
+    width: 86%;
+    max-width: 1050px;
+
+    margin: 50px auto;
+    padding: 35px 25px;
+
+    text-align: center;
+}
+
+.about-section h2 {
+    margin: 0 0 20px;
+
+    color: var(--blue);
+
+    font-family: var(--font-pixel);
+    font-size: clamp(22px, 3vw, 32px);
+
+    text-shadow: 2px 2px 0 var(--white);
+}
+
+.about-section p {
+    margin: 10px 0;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   15. PLAYLIST SECTION
+========================================= */
+
+.playlist-section {
     width: 86%;
     max-width: 1050px;
 
@@ -418,10 +536,9 @@ section {
 }
 
 
-/* Heading */
+/* Playlist Heading */
 
-.playlist-section h1,
-section h1 {
+.playlist-section h1 {
     margin: 0 0 10px;
 
     text-align: center;
@@ -436,6 +553,9 @@ section h1 {
     text-shadow: 2px 2px 0 var(--white);
 }
 
+
+/* Playlist Subtitle */
+
 .playlist-subtitle {
     margin: 0 0 30px;
 
@@ -445,16 +565,16 @@ section h1 {
     font-size: 11px;
 
     letter-spacing: 2px;
+
     color: var(--text-muted);
 }
 
 
 /* =========================================
-   07. CATEGORY TABS
+   16. CATEGORY TABS
 ========================================= */
 
-.playlist-section aside,
-section aside {
+.playlist-section aside {
     display: flex;
     flex-wrap: wrap;
 
@@ -468,7 +588,7 @@ section aside {
     border: 3px inset var(--silver-light);
 }
 
-aside .list {
+.playlist-section aside .list {
     flex: 1 1 0;
 
     min-height: 45px;
@@ -491,13 +611,13 @@ aside .list {
     cursor: pointer;
 }
 
-aside .list:hover {
+.playlist-section aside .list:hover {
     background: #e5e5e5;
     color: var(--blue);
 }
 
-aside .list.active,
-aside .list.ch_bg {
+.playlist-section aside .list.active,
+.playlist-section aside .list.ch_bg {
     background: #999999;
 
     border-style: inset;
@@ -507,7 +627,7 @@ aside .list.ch_bg {
 
 
 /* =========================================
-   08. PLAYLIST GRID
+   17. PLAYLIST GRID
 ========================================= */
 
 .playlist-grid {
@@ -546,7 +666,7 @@ aside .list.ch_bg {
 
 
 /* =========================================
-   09. SONG CARDS
+   18. SONG CARDS
 ========================================= */
 
 .card {
@@ -573,7 +693,7 @@ aside .list.ch_bg {
 }
 
 
-/* Card Hover */
+/* Hover */
 
 .card:hover {
     transform: translate(-2px, -3px);
@@ -597,7 +717,7 @@ aside .list.ch_bg {
 }
 
 
-/* Image Box */
+/* Card Image */
 
 .card .imgbox {
     width: 100%;
@@ -623,7 +743,7 @@ aside .list.ch_bg {
 }
 
 
-/* Card Text */
+/* Card Title */
 
 .card h3 {
     margin: 12px 0 5px;
@@ -636,6 +756,9 @@ aside .list.ch_bg {
     line-height: 1.5;
 }
 
+
+/* Artist and Year */
+
 .card span {
     display: block;
 
@@ -644,6 +767,9 @@ aside .list.ch_bg {
     font-size: 12px;
     line-height: 1.6;
 }
+
+
+/* Song Story */
 
 .card .song-story {
     display: block;
@@ -660,7 +786,7 @@ aside .list.ch_bg {
 
 
 /* =========================================
-   10. LOADING / EMPTY STATE
+   19. LOADING / EMPTY STATE
 ========================================= */
 
 .playlist-grid .loading,
@@ -681,7 +807,7 @@ aside .list.ch_bg {
 
 
 /* =========================================
-   11. BACK TO TOP
+   20. BACK TO TOP
 ========================================= */
 
 .totopbt {
@@ -725,7 +851,7 @@ aside .list.ch_bg {
 
 
 /* =========================================
-   12. FOOTER
+   21. FOOTER
 ========================================= */
 
 footer {
@@ -754,14 +880,14 @@ footer p {
 
 
 /* =========================================
-   13. TABLET
+   22. TABLET
 ========================================= */
 
 @media only screen and (max-width: 1024px) {
 
     .winamp-container,
-    .playlist-section,
-    section {
+    .about-section,
+    .playlist-section {
         width: 92%;
     }
 
@@ -782,7 +908,7 @@ footer p {
 
 
 /* =========================================
-   14. MOBILE
+   23. MOBILE
 ========================================= */
 
 @media only screen and (max-width: 768px) {
@@ -790,6 +916,9 @@ footer p {
     body {
         font-size: 14px;
     }
+
+
+    /* Header */
 
     header {
         min-height: 80px;
@@ -811,14 +940,14 @@ footer p {
 
     /* Navigation */
 
-    nav {
+    #mainNav {
         display: none;
 
         flex-direction: column;
         align-items: stretch;
     }
 
-    nav a {
+    #mainNav a {
         width: 100%;
 
         padding: 13px;
@@ -841,23 +970,28 @@ footer p {
     }
 
     .winamp-body {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
 
         gap: 12px;
         padding: 10px;
     }
 
-    #winampCanvas {
-        height: 125px;
+    .winamp-screen-box {
+        width: 100%;
+        gap: 8px;
     }
 
-    .winamp-vis-btns {
-        gap: 5px;
+    .milkdrop-visualizer-frame {
+        aspect-ratio: 16 / 9;
     }
 
-    .vis-btn {
+    .milkdrop-controls {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .milkdrop-controls button {
+        min-height: 38px;
         font-size: 10px;
-        padding: 6px;
     }
 
     .winamp-marquee {
@@ -865,25 +999,28 @@ footer p {
     }
 
     .winamp-yt-box {
-        min-height: 190px;
+        width: 100%;
         aspect-ratio: 16 / 9;
     }
 
-    .winamp-yt-box iframe {
-        min-height: 100%;
+
+    /* About */
+
+    .about-section {
+        width: 94%;
+        margin: 35px auto;
+        padding: 25px 15px;
     }
 
 
     /* Playlist */
 
-    .playlist-section,
-    section {
+    .playlist-section {
         width: 94%;
         margin: 35px auto;
     }
 
-    .playlist-section h1,
-    section h1 {
+    .playlist-section h1 {
         font-size: 25px;
     }
 
@@ -895,19 +1032,18 @@ footer p {
 
     /* Category */
 
-    .playlist-section aside,
-    section aside {
+    .playlist-section aside {
         gap: 4px;
     }
 
-    aside .list {
+    .playlist-section aside .list {
         min-height: 42px;
         padding: 7px 4px;
         font-size: 12px;
     }
 
 
-    /* Two-column mobile song wall */
+    /* Song Grid */
 
     .playlist-grid,
     .content {
@@ -937,6 +1073,9 @@ footer p {
         line-height: 1.5;
     }
 
+
+    /* Back to Top */
+
     .totopbt {
         right: 12px;
         bottom: 12px;
@@ -947,12 +1086,11 @@ footer p {
         height: 42px;
         font-size: 10px;
     }
-
 }
 
 
 /* =========================================
-   15. SMALL MOBILE
+   24. SMALL MOBILE
 ========================================= */
 
 @media only screen and (max-width: 380px) {
@@ -965,13 +1103,13 @@ footer p {
         font-size: 9px;
     }
 
-    .winamp-vis-btns {
-        font-size: 10px;
+    .milkdrop-controls {
+        grid-template-columns: 1fr;
     }
 
-    .vis-btn {
-        font-size: 9px;
-        padding: 5px;
+    .milkdrop-controls button {
+        width: 100%;
+        font-size: 11px;
     }
 
     .card h3 {
@@ -981,16 +1119,28 @@ footer p {
     .card .song-story {
         font-size: 10px;
     }
-
 }
 
 
 /* =========================================
-   16. ACCESSIBILITY
+   25. ANCHOR SCROLL
+========================================= */
+
+#gototop,
+#about,
+#winampPlayer,
+#playlistSection {
+    scroll-margin-top: 90px;
+}
+
+
+/* =========================================
+   26. ACCESSIBILITY
 ========================================= */
 
 button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+.card:focus-visible {
     outline: 2px dashed var(--blue);
     outline-offset: 3px;
 }
@@ -1003,342 +1153,5 @@ a:focus-visible {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
-    }
-
-}
-
-/* =========================================
-   17. MILKDROP VISUALIZER
-========================================= */
-
-#milkdropCanvas {
-    display: block;
-    width: 100%;
-    height: 220px;
-    background: #000;
-    border: 4px inset #777;
-}
-
-#milkdropCanvas[hidden],
-#winampCanvas[hidden],
-#milkdropControls[hidden] {
-    display: none !important;
-}
-
-.milkdrop-controls {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    padding: 12px;
-    background: #111;
-    border: 3px inset #777;
-}
-
-#milkdropStatus {
-    width: 100%;
-    color: #00ff00;
-    font-family: monospace;
-    font-size: 12px;
-    text-align: center;
-}
-
-.milkdrop-controls button {
-    padding: 8px 12px;
-    color: #000;
-    background: #c0c0c0;
-    border: 2px outset #eee;
-    font-family: monospace;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.milkdrop-controls button:active {
-    border-style: inset;
-}
-
-.milkdrop-controls button:hover {
-    background: #00ff00;
-}
-
-@media(max-width:768px) {
-    #milkdropCanvas {
-        height: 180px;
-    }
-
-    .milkdrop-controls button {
-        font-size: 11px;
-        padding: 8px;
-    }
-}
-
-/* =========================================
-   17. MILKDROP VISUALIZER
-========================================= */
-
-#milkdropCanvas {
-    display: block;
-    width: 100%;
-    height: 260px;
-
-    background: #000000;
-    border: 4px inset #777777;
-}
-
-.milkdrop-status {
-    min-height: 30px;
-    padding: 6px 10px;
-    margin-top: 8px;
-
-    background: #080808;
-    border: 2px inset #777777;
-
-    color: #00ff00;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    text-align: center;
-    overflow-wrap: anywhere;
-}
-
-.milkdrop-controls {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin: 10px 0;
-}
-
-.milkdrop-controls button {
-    padding: 7px 12px;
-
-    color: #000000;
-    background: var(--silver);
-
-    border: 2px outset var(--silver-light);
-
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: bold;
-
-    cursor: pointer;
-}
-
-.milkdrop-controls button:hover {
-    background: #00ff00;
-}
-
-.milkdrop-controls button:active {
-    border-style: inset;
-}
-
-@media (max-width: 768px) {
-    #milkdropCanvas {
-        height: 190px;
-    }
-
-    .milkdrop-controls button {
-        font-size: 10px;
-        padding: 7px 8px;
-    }
-}
-
-
-/* =========================================
-   18. WINAMP PLAYER LAYOUT FIX
-========================================= */
-
-/* 播放器左右兩欄 */
-.winamp-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
-    gap: 12px;
-    padding: 14px;
-}
-
-/* 左側視覺化區 */
-.winamp-screen-box {
-    width: 100%;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 9px;
-}
-
-/* MilkDrop 畫面 */
-#milkdropCanvas {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 2 / 1;
-    background: #000;
-    border: 4px inset #777;
-}
-
-/* 狀態列 */
-.milkdrop-status {
-    width: 100%;
-    min-height: 30px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 6px 8px;
-    margin: 0;
-    background: #080808;
-    border: 2px inset #777;
-    color: #00ff00;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    text-align: center;
-    overflow-wrap: anywhere;
-}
-
-/* 三個控制按鈕 */
-.milkdrop-controls {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-    padding: 8px;
-    margin: 0;
-    background: #111;
-    border: 3px inset #777;
-}
-
-.milkdrop-controls button {
-    min-width: 0;
-    min-height: 34px;
-    padding: 5px 3px;
-    color: #000;
-    background: var(--silver);
-    border: 2px outset var(--silver-light);
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: bold;
-    overflow-wrap: anywhere;
-    cursor: pointer;
-}
-
-.milkdrop-controls button:hover {
-    background: #00ff00;
-}
-
-.milkdrop-controls button:active {
-    border-style: inset;
-}
-
-/* LED 跑馬燈 */
-.winamp-marquee {
-    width: 100%;
-    min-width: 0;
-    min-height: 35px;
-    margin: 0;
-    overflow: hidden;
-}
-
-/* YouTube 區 */
-.winamp-yt-box {
-    width: 100%;
-    min-width: 0;
-    min-height: 0;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    background: #000;
-    border: 4px inset #777;
-}
-
-.winamp-yt-box iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    border: 0;
-}
-
-/* =========================================
-   TABLET / MOBILE
-========================================= */
-
-@media (max-width: 768px) {
-
-    .winamp-container {
-        width: 94%;
-        margin: 22px auto;
-    }
-
-    .winamp-body {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 12px;
-        padding: 10px;
-    }
-
-    .winamp-screen-box {
-        width: 100%;
-        gap: 8px;
-    }
-
-    #milkdropCanvas {
-        aspect-ratio: 16 / 9;
-    }
-
-    .winamp-yt-box {
-        width: 100%;
-        aspect-ratio: 16 / 9;
-    }
-
-    .milkdrop-controls {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .milkdrop-controls button {
-        min-height: 38px;
-        font-size: 10px;
-    }
-}
-
-/* 特別窄的手機 */
-@media (max-width: 380px) {
-
-    .milkdrop-controls {
-        grid-template-columns: 1fr;
-    }
-
-    .milkdrop-controls button {
-        width: 100%;
-        font-size: 11px;
-    }
-}
-
-/* =========================================
-   MILKDROP - FORCE FULL SIZE
-========================================= */
-
-/* MilkDrop 外框：決定視覺化區域大小 */
-.milkdrop-visualizer-frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 2 / 1;
-    overflow: hidden;
-    background: #000;
-    border: 4px inset #777;
-}
-
-#milkdropCanvas {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none;
-    border: 0;
-    padding: 0;
-}
-
-/* 手機版比例 */
-@media (max-width: 768px) {
-    .milkdrop-visualizer-frame {
-        aspect-ratio: 16 / 9;
     }
 }
