@@ -19,36 +19,22 @@ $(document).ready(function () {
     ===================================== */
 
     $(".menu").on("click", function () {
-
         var isExpanded = $(this).attr("aria-expanded") === "true";
 
         $(this).attr("aria-expanded", !isExpanded);
-
         $("nav").stop(true, true).slideToggle(200);
-
     });
 
-
-    // Responsive Navigation
-
     function updateNavigation() {
-
         if (window.innerWidth > 768) {
-
             $("nav").show();
-
         } else {
-
             $("nav").hide();
-
             $(".menu").attr("aria-expanded", "false");
-
         }
-
     }
 
     $(window).on("resize", updateNavigation);
-
     updateNavigation();
 
 
@@ -57,22 +43,67 @@ $(document).ready(function () {
     ===================================== */
 
     var playlistContainer = $("#playlistGrid");
-
     var currentCategory = "all";
-
     var currentRequest = null;
+
+    // 只在第一次載入全部歌單時自動播放
+    var hasAutoStarted = false;
 
 
     /* =====================================
-       04. LOAD JSON PLAYLIST
+       04. YOUTUBE PLAYER
+    ===================================== */
+
+    function playSong(ytId, songTitle, card, autoplay) {
+
+        if (!ytId) {
+            $("#winamp-marquee").text(
+                "⚠ 此歌曲尚未設定 YouTube 影片 ID"
+            );
+            return;
+        }
+
+        if (!/^[a-zA-Z0-9_-]{11}$/.test(String(ytId))) {
+            $("#winamp-marquee").text(
+                "⚠ YouTube 影片 ID 格式錯誤"
+            );
+            return;
+        }
+
+        // 更新播放中的歌曲卡片
+        $(".card").removeClass("playing");
+
+        if (card && card.length) {
+            card.addClass("playing");
+        }
+
+        // 自動播放時先靜音，降低瀏覽器阻擋機率
+        var embedURL =
+            "https://www.youtube-nocookie.com/embed/" +
+            encodeURIComponent(ytId) +
+            "?autoplay=" + (autoplay ? "1" : "1") +
+            "&mute=" + (autoplay ? "1" : "0") +
+            "&playsinline=1" +
+            "&rel=0";
+
+        $("#ytPlayer").attr("src", embedURL);
+
+        // 更新 LED 跑馬燈
+        $("#winamp-marquee").text(
+            autoplay
+                ? "♪ AUTOPLAY (MUTED) : " + songTitle + " - 點擊播放器開啟聲音"
+                : "♪ NOW PLAYING : " + songTitle
+        );
+    }
+
+
+    /* =====================================
+       05. LOAD JSON PLAYLIST
     ===================================== */
 
     function getcon(filename, type) {
 
         currentCategory = type;
-
-        // Cancel previous request to prevent old data
-        // from overwriting the latest category.
 
         if (currentRequest) {
             currentRequest.abort();
@@ -86,15 +117,10 @@ $(document).ready(function () {
                 .text("▶ LOADING PLAYLIST...")
         );
 
-
         currentRequest = $.ajax({
-
             url: filename,
-
             type: "GET",
-
             dataType: "json",
-
             cache: true,
 
             success: function (data) {
@@ -102,21 +128,15 @@ $(document).ready(function () {
                 playlistContainer.empty();
 
                 if (!Array.isArray(data)) {
-
                     playlistContainer.append(
                         $("<div>")
                             .addClass("empty")
                             .text("PLAYLIST DATA FORMAT ERROR.")
                     );
-
                     return;
                 }
 
-
                 var songCount = 0;
-
-
-                // Filter songs by category
 
                 $.each(data, function (index, song) {
 
@@ -127,74 +147,53 @@ $(document).ready(function () {
                         return;
                     }
 
-
                     songCount++;
 
-
-                    /* Create Song Card */
-
+                    // Song Card
                     var card = $("<div>")
-
                         .addClass("card")
-
                         .attr("data-yt", song.youtubeId || "")
-
                         .attr(
                             "data-title",
                             (song.title || "Unknown") +
                             " - " +
                             (song.artist || "Unknown")
                         )
-
                         .attr("role", "button")
-
                         .attr("tabindex", "0")
+                        .attr(
+                            "aria-label",
+                            "播放歌曲：" + (song.title || "Unknown")
+                        );
 
-                        .attr("aria-label", "播放歌曲：" + (song.title || "Unknown"));
-
-
-                    /* Song Image */
-
-                    var imgBox = $("<div>")
-                        .addClass("imgbox");
+                    // Song Image
+                    var imgBox = $("<div>").addClass("imgbox");
 
                     var img = $("<img>")
-
                         .attr(
                             "src",
-                            song.image || "images/logo.png"
+                            song.image || "images/LOGO.png"
                         )
-
                         .attr(
                             "alt",
                             (song.title || "Song") + " 像素插畫"
                         )
-
                         .attr("loading", "lazy");
 
                     img.on("error", function () {
-
                         $(this)
                             .off("error")
                             .attr("src", "images/LOGO.png");
-
                     });
-
 
                     imgBox.append(img);
 
-
-                    /* Song Title */
-
+                    // Song Title
                     var title = $("<h3>")
-
                         .text("▶ " + (song.title || "Unknown Song"));
 
-
-                    /* Song Artist */
-
+                    // Song Artist
                     var artist = $("<span>")
-
                         .text(
                             (song.artist || "Unknown Artist") +
                             " (" +
@@ -202,52 +201,57 @@ $(document).ready(function () {
                             ")"
                         );
 
-
-                    /* Song Story */
-
+                    // Song Story
                     var story = $("<span>")
-
                         .addClass("song-story")
-
                         .text(
                             song.story || "A song with a special memory."
                         );
 
-
-                    /* Assemble Card */
-
                     card.append(imgBox);
-
                     card.append(title);
-
                     card.append(artist);
-
                     card.append(story);
 
-
                     playlistContainer.append(card);
-
                 });
 
 
                 /* Empty State */
 
                 if (songCount === 0) {
-
                     playlistContainer.append(
-
                         $("<div>")
-
                             .addClass("empty")
-
                             .text("NO SONGS FOUND IN THIS CATEGORY.")
-
                     );
-
+                    return;
                 }
 
-            },
 
+                /* =====================================
+                   首次進入網站：自動播放第一首歌
+                ===================================== */
+
+                if (
+                    type === "all" &&
+                    !hasAutoStarted
+                ) {
+                    var firstCard = playlistContainer.find(".card").first();
+
+                    if (firstCard.length) {
+
+                        hasAutoStarted = true;
+
+                        playSong(
+                            firstCard.attr("data-yt"),
+                            firstCard.attr("data-title"),
+                            firstCard,
+                            true
+                        );
+                    }
+                }
+            },
 
             error: function (xhr, status) {
 
@@ -258,15 +262,11 @@ $(document).ready(function () {
                 playlistContainer.empty();
 
                 playlistContainer.append(
-
                     $("<div>")
-
                         .addClass("empty")
-
                         .text(
                             "ERROR LOADING PLAYLIST. PLEASE TRY AGAIN."
                         )
-
                 );
 
                 console.error(
@@ -274,112 +274,37 @@ $(document).ready(function () {
                     status,
                     xhr.status
                 );
-
             },
 
-
             complete: function () {
-
                 currentRequest = null;
-
             }
-
         });
-
     }
 
 
     /* =====================================
-       05. CATEGORY SWITCHING
+       06. CATEGORY SWITCHING
     ===================================== */
 
     $(".list").on("click", function () {
 
         var category = $(this).data("file");
 
-        // Update active category button
-
         $(".list")
-
             .removeClass("active ch_bg")
-
             .attr("aria-pressed", "false");
 
-
         $(this)
-
             .addClass("active ch_bg")
-
             .attr("aria-pressed", "true");
 
-
-        // Load selected category
-
         getcon("js/list.json", category);
-
     });
 
 
     // Initial Playlist
-
     $(".list").first().trigger("click");
-
-
-    /* =====================================
-       06. YOUTUBE PLAYER
-    ===================================== */
-
-    function playSong(ytId, songTitle, card) {
-
-        if (!ytId) {
-
-            $("#winamp-marquee").text(
-                "⚠ 此歌曲尚未設定 YouTube 影片 ID"
-            );
-
-            return;
-
-        }
-
-
-        // Accept normal YouTube video IDs only
-
-        if (!/^[a-zA-Z0-9_-]{11}$/.test(String(ytId))) {
-
-            $("#winamp-marquee").text(
-                "⚠ YouTube 影片 ID 格式錯誤"
-            );
-
-            return;
-
-        }
-
-
-        // Update playing card
-
-        $(".card").removeClass("playing");
-
-        card.addClass("playing");
-
-
-        // Update YouTube Embed
-
-        var embedURL =
-            "https://www.youtube-nocookie.com/embed/" +
-            encodeURIComponent(ytId) +
-            "?autoplay=1&rel=0";
-
-
-        $("#ytPlayer").attr("src", embedURL);
-
-
-        // Update LED Marquee
-
-        $("#winamp-marquee").text(
-            "♪ NOW PLAYING : " + songTitle
-        );
-
-    }
 
 
     /* =====================================
@@ -389,15 +314,15 @@ $(document).ready(function () {
     $(document).on("click", ".card", function () {
 
         var ytId = $(this).attr("data-yt");
-
         var songTitle = $(this).attr("data-title");
 
-        playSong(ytId, songTitle, $(this));
-
+        playSong(ytId, songTitle, $(this), false);
     });
 
 
-    // Keyboard Support
+    /* =====================================
+       08. KEYBOARD SUPPORT
+    ===================================== */
 
     $(document).on("keydown", ".card", function (event) {
 
@@ -405,17 +330,12 @@ $(document).ready(function () {
             event.key === "Enter" ||
             event.key === " "
         ) {
-
             event.preventDefault();
-
             $(this).trigger("click");
-
         }
-
     });
 
 
-    
     /* =====================================
        09. INITIAL STATUS
     ===================================== */
